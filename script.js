@@ -36,6 +36,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const isMenuOpen = menuToggle.classList.contains("open-btn");
     menuToggle.setAttribute("aria-label", isMenuOpen ? "Schließen" : "Menü");
     menuToggle.setAttribute("aria-expanded", isMenuOpen);
+    // Geschlossenes Menü liegt außerhalb des Bildschirms: für Tastatur und Screenreader sperren
+    navMobile.toggleAttribute("inert", !isMenuOpen);
   }
 
   menuToggle.addEventListener("click", () => {

@@ -76,7 +76,7 @@
       '<p id="cookie-banner-text" class="cookie-banner-text">' +
       "Mit Ihrer Zustimmung verwenden wir Google Analytics, um zu verstehen, wie unsere Website genutzt wird. " +
       "Dabei können Daten an Google (auch in die USA) übertragen werden. " +
-      "Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ im Footer ändern. " +
+      "Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ ändern. " +
       '<a href="privacy-policy.html">Mehr in der Datenschutzerklärung</a>.' +
       "</p>" +
       '<div class="cookie-banner-buttons">' +

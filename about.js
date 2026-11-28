@@ -2,11 +2,12 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navMobile = document.querySelector(".nav-mobile-wrapper");
 const navItems = document.querySelectorAll(".nav-item-mobile");
 const header = document.querySelector("header");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const navMobileAnimation = gsap.timeline({ paused: true, reversed: true })
   .from(".nav-mobile-wrapper", {
     xPercent: "-100",
-    duration: 0.8,
+    duration: reduceMotion ? 0 : 0.8,
     ease: "power2.out",
   });
 
@@ -41,3 +42,4 @@ function headerHeight() {
     changeHeader.style.paddingBlock = '2em';
   }
 }
+

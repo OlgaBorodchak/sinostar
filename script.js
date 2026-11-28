@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // Nutzer, die in ihrem System "Bewegung reduzieren" eingestellt haben
+  // (Windows: Animationseffekte aus, macOS/iOS: Bewegung reduzieren),
+  // sehen die Seite ohne automatische Animationen.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const menuToggle = document.querySelector(".menu-toggle");
   const navMobile = document.querySelector(".nav-mobile-wrapper");
   const navItems = document.querySelectorAll(".nav-item-mobile");
@@ -8,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     .timeline({ paused: true, reversed: true })
     .from(".nav-mobile-wrapper", {
       xPercent: -100,
-      duration: 0.8,
+      duration: reduceMotion ? 0 : 0.8,
       ease: "power2.out",
     });
 
@@ -50,6 +55,19 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   //Header Animation - Animated Text
+  if (reduceMotion) {
+    // Ohne Animation sofort den Endzustand zeigen: Header sichtbar, Video verkleinert
+    gsap.set(".animated-text", { display: "none" });
+    gsap.set("header", { opacity: 1 });
+    gsap.set(".welcome-video", { scaleY: 0.9, scaleX: 0.9, yPercent: 15, borderRadius: "2em" });
+    gsap.set(".banner", { paddingBottom: "10%" });
+
+    // Hintergrundvideo nicht automatisch abspielen
+    const welcomeVideo = document.querySelector(".welcome-video");
+    welcomeVideo.autoplay = false;
+    welcomeVideo.removeAttribute("autoplay");
+    welcomeVideo.pause();
+  } else {
   const headerAnimation = gsap
     .timeline()
 
@@ -98,6 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const animatedText = document.querySelector(".animated-text");
 
   setTimeout(() => (animatedText.style.display = "none"), 8000);
+  }
 
   //Change Header Height on Scroll
   window.addEventListener("scroll", headerHeight);
@@ -123,6 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
     slidesPerView: "auto",
     spaceBetween: 100,
     initialSlide: 2,
+    speed: reduceMotion ? 0 : 300,
     coverflowEffect: {
       rotate: 0,
       stretch: 0,
@@ -154,30 +174,6 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   });
 
-  //Hoodies Animation old
-  // const hoodies = [
-  //   "./assets/variant-one.webp",
-  //   "./assets/variant-two.webp",
-  //   "./assets/variant-three.webp",
-  //   "./assets/variant-four.webp",
-  //   "./assets/variant-five.webp",
-  //   "./assets/variant-six.webp",
-  //   "./assets/variant-seven.webp",
-  // ];
-
-  // let i = 0;
-
-  // function changeHoody() {
-  //   const image = document.querySelector(".hoody-img");
-  //   image.src = hoodies[i];
-  //   i++;
-  //   if (i >= hoodies.length) {
-  //     i = 0;
-  //   }
-  // }
-
-  // setInterval(changeHoody, 1000);
-
   // Hoodies Animation New
   const hoodieImages = document.querySelectorAll(".hoody-img");
   let currentVisible = document.querySelector(".hoody-img.is-visible");
@@ -196,10 +192,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  setInterval(changeHoody, 1000);
+  if (!reduceMotion) setInterval(changeHoody, 1000);
 
   //Circular Text
-  gsap.to(".circular-text", {
+  if (!reduceMotion) gsap.to(".circular-text", {
     rotation: 360,
     duration: 9,
     repeat: -1,
@@ -207,63 +203,69 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   //Video on hover
-  const video = document.querySelector(".eco-clothing-video");
-  const videoPlayBtn = document.querySelector(".eco-clothing-video-btn");
+const video = document.querySelector(".eco-clothing-video");
+const videoPlayBtn = document.querySelector(".eco-clothing-video-btn");
 
-  video.addEventListener("mouseenter", () => {
-    video.play();
-    videoPlayBtn.style.display = "none";
-  });
+if (video.paused) {
+  videoPlayBtn.style.display = "block";
+} else {
+  videoPlayBtn.style.display = "none";
+}
 
-  video.addEventListener("mouseleave", () => {
-    video.pause();
-    videoPlayBtn.style.display = "block";
-  });
+video.addEventListener("mouseenter", () => {
+  video.play();
+  videoPlayBtn.style.display = "none";
+});
+
+video.addEventListener("mouseleave", () => {
+  video.pause();
+  videoPlayBtn.style.display = "block";
+});
 
   //Videos
-  const playBtns = document.querySelectorAll(".video-play-btn");
-  const closeBtns = document.querySelectorAll(".video-close-btn");
-  const videoPlayers = document.querySelectorAll(".video-player");
+  
+  const playBtns = document.querySelectorAll('.video-play-btn');
+  const closeBtns = document.querySelectorAll('.video-close-btn');
+  const videoPlayers = document.querySelectorAll('.video-player');
 
   playBtns.forEach((btn, index) => {
-    const video = videoPlayers[index].querySelector(".video");
+  const video = videoPlayers[index].querySelector('.video');
 
-    function updateAriaLabel() {
-      btn.setAttribute(
-        "aria-label",
-        video.paused ? "Video abspielen" : "Video pausieren"
-      );
-    }
+  function updateAriaLabel() {
+    btn.setAttribute("aria-label", video.paused ? "Video abspielen" : "Video pausieren");
+  }
 
-    btn.addEventListener("click", () => {
-      btn.style.display = "none";
-      videoPlayers.forEach((player, playerIndex) => {
-        if (index === playerIndex) {
-          player.style.display = "block";
-          video.play();
-        } else {
-          const otherVideo = player.querySelector(".video");
-          otherVideo.pause();
-          player.style.display = "none";
-          btn.style.display = "block";
-        }
-      });
-      updateAriaLabel();
+  btn.addEventListener('click', () => {
+    playBtns.forEach((otherBtn, otherIndex) => {
+      if (otherIndex !== index) {
+        otherBtn.style.display = "block";
+        const otherVideo = videoPlayers[otherIndex].querySelector('.video');
+        otherVideo.pause();
+        videoPlayers[otherIndex].style.display = 'none';
+      }
     });
 
-    closeBtns[index].addEventListener("click", () => {
-      video.pause();
-      videoPlayers[index].style.display = "none";
-      btn.style.display = "block";
-    });
-
-    video.addEventListener("ended", () => {
-      videoPlayers[index].style.display = "none";
-      btn.style.display = "block";
-    });
-
+    btn.style.display = "none";
+    videoPlayers[index].style.display = 'block';
+    video.play();
     updateAriaLabel();
   });
+
+  closeBtns[index].addEventListener('click', () => {
+    video.pause();
+    videoPlayers[index].style.display = 'none';
+    btn.style.display = "block";
+    updateAriaLabel(); // Update aria-label when video is paused
+  });
+
+  video.addEventListener('ended', () => {
+    videoPlayers[index].style.display = 'none';
+    btn.style.display = "block";
+    updateAriaLabel(); // Update aria-label when video ends
+  });
+
+  updateAriaLabel();
+});
 
   //Animation Item Five
   const itemFiveTitle = document.querySelector(".item-5-title");
@@ -322,46 +324,6 @@ document.addEventListener("DOMContentLoaded", function () {
     zoomItemFive.reverse();
   });
 
-  //Animation Iten Ten
-  // const itemTen = [
-  //   "./assets/ten.webp",
-  //   "./assets/ten-two.webp",
-  //   "./assets/ten-three.webp",
-  //   "./assets/ten-four.webp",
-  // ];
-
-  // let item = 0;
-
-  // function changeItemTen() {
-  //   const itemTenImg = document.querySelector(".item-10-img");
-  //   itemTenImg.src = itemTen[item];
-  //   item++;
-  //   if (item >= itemTen.length) {
-  //     item = 0;
-  //   }
-  // }
-
-  // setInterval(changeItemTen, 2000);
-
-  // const itemTenMobile = [
-  //   "./assets/ten.webp",
-  //   "./assets/ten-two.webp",
-  //   "./assets/ten-three.webp",
-  //   "./assets/ten-four.webp",
-  // ];
-
-  // let itemMobile = 0;
-
-  // function changeItemTenMobile() {
-  //   const itemTenImg = document.querySelector(".item-10-img-mobile");
-  //   itemTenImg.src = itemTenMobile[itemMobile];
-  //   itemMobile++;
-  //   if (itemMobile >= itemTenMobile.length) {
-  //     itemMobile = 0;
-  //   }
-  // }
-
-  // setInterval(changeItemTenMobile, 2000);
 
   function startItemsLoop(isMobile) {
     const itemClass = isMobile ? "item-10-img-mobile" : "item-10-img";
@@ -383,7 +345,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    setInterval(changeItemTen, 2000);
+    if (!reduceMotion) setInterval(changeItemTen, 2000);
   }
 
   startItemsLoop(); // desktop
@@ -424,18 +386,6 @@ document.addEventListener("DOMContentLoaded", function () {
   itemFifteen.addEventListener("mouseleave", () => {
     zoomItemFifteen.reverse();
   });
-
-  // video.addEventListener('mouseleave', () => {
-  //   if (!video.paused) {
-  //     btn.style.display = "none";
-  //   }
-  // });
-
-  // video.addEventListener('mouseenter', () => {
-  //   if (!video.paused) {
-  //     btn.style.display = "flex";
-  //   }
-  // });
 });
 
 //Switch sources based on screen size
@@ -455,4 +405,50 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   updateVideoSource();
+});
+
+// reCAPTCHA v3
+// - Das Google-Skript wird erst geladen, wenn jemand das Formular benutzt
+//   (spart ~350 KB und sendet keine Daten an Google für alle anderen Besucher).
+// - Das Token wird erst beim Absenden geholt: es ist nur 2 Minuten gültig.
+document.addEventListener("DOMContentLoaded", function () {
+  const RECAPTCHA_SITE_KEY = "6Lf9jhcqAAAAAMM1TIqC5Hs77S6sYV5Wzdg0wBy5";
+  const form = document.querySelector('form[action="/form-handler.php"]');
+  if (!form) return;
+
+  let recaptchaLoading = null;
+  function loadRecaptcha() {
+    if (!recaptchaLoading) {
+      recaptchaLoading = new Promise(function (resolve, reject) {
+        const script = document.createElement("script");
+        script.src =
+          "https://www.google.com/recaptcha/api.js?render=" + RECAPTCHA_SITE_KEY;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    return recaptchaLoading;
+  }
+
+  form.addEventListener("focusin", loadRecaptcha, { once: true });
+
+  form.addEventListener("submit", function (event) {
+    if (form.dataset.tokenReady === "1") return;
+    event.preventDefault();
+
+    loadRecaptcha().then(function () {
+      grecaptcha.ready(function () {
+        grecaptcha
+          .execute(RECAPTCHA_SITE_KEY, { action: "submit" })
+          .then(function (token) {
+            document.getElementById("g-recaptcha-response").value = token;
+            form.dataset.tokenReady = "1";
+            form.submit();
+          });
+      });
+    }).catch(function () {
+      alert("Der Spamschutz konnte nicht geladen werden. Bitte schreiben Sie uns direkt per E-Mail.");
+    });
+  });
 });

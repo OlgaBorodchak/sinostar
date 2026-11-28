@@ -387,26 +387,48 @@ document.addEventListener("DOMContentLoaded", function () {
   updateVideoSource();
 });
 
-// reCAPTCHA v3: Token erst beim Absenden holen.
-// Ein Token ist nur 2 Minuten gültig — beim Seitenaufruf geholt,
-// war er abgelaufen, wenn jemand länger am Text geschrieben hat.
+// reCAPTCHA v3
+// - Das Google-Skript wird erst geladen, wenn jemand das Formular benutzt
+//   (spart ~350 KB und sendet keine Daten an Google für alle anderen Besucher).
+// - Das Token wird erst beim Absenden geholt: es ist nur 2 Minuten gültig.
 document.addEventListener("DOMContentLoaded", function () {
   const RECAPTCHA_SITE_KEY = "6Lf9jhcqAAAAAMM1TIqC5Hs77S6sYV5Wzdg0wBy5";
   const form = document.querySelector('form[action="/form-handler.php"]');
   if (!form) return;
 
+  let recaptchaLoading = null;
+  function loadRecaptcha() {
+    if (!recaptchaLoading) {
+      recaptchaLoading = new Promise(function (resolve, reject) {
+        const script = document.createElement("script");
+        script.src =
+          "https://www.google.com/recaptcha/api.js?render=" + RECAPTCHA_SITE_KEY;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    return recaptchaLoading;
+  }
+
+  form.addEventListener("focusin", loadRecaptcha, { once: true });
+
   form.addEventListener("submit", function (event) {
     if (form.dataset.tokenReady === "1") return;
     event.preventDefault();
 
-    grecaptcha.ready(function () {
-      grecaptcha
-        .execute(RECAPTCHA_SITE_KEY, { action: "submit" })
-        .then(function (token) {
-          document.getElementById("g-recaptcha-response").value = token;
-          form.dataset.tokenReady = "1";
-          form.submit();
-        });
+    loadRecaptcha().then(function () {
+      grecaptcha.ready(function () {
+        grecaptcha
+          .execute(RECAPTCHA_SITE_KEY, { action: "submit" })
+          .then(function (token) {
+            document.getElementById("g-recaptcha-response").value = token;
+            form.dataset.tokenReady = "1";
+            form.submit();
+          });
+      });
+    }).catch(function () {
+      alert("Der Spamschutz konnte nicht geladen werden. Bitte schreiben Sie uns direkt per E-Mail.");
     });
   });
 });

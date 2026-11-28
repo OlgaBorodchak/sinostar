@@ -154,30 +154,6 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   });
 
-  //Hoodies Animation old
-  // const hoodies = [
-  //   "./assets/variant-one.webp",
-  //   "./assets/variant-two.webp",
-  //   "./assets/variant-three.webp",
-  //   "./assets/variant-four.webp",
-  //   "./assets/variant-five.webp",
-  //   "./assets/variant-six.webp",
-  //   "./assets/variant-seven.webp",
-  // ];
-
-  // let i = 0;
-
-  // function changeHoody() {
-  //   const image = document.querySelector(".hoody-img");
-  //   image.src = hoodies[i];
-  //   i++;
-  //   if (i >= hoodies.length) {
-  //     i = 0;
-  //   }
-  // }
-
-  // setInterval(changeHoody, 1000);
-
   // Hoodies Animation New
   const hoodieImages = document.querySelectorAll(".hoody-img");
   let currentVisible = document.querySelector(".hoody-img.is-visible");
@@ -207,63 +183,69 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   //Video on hover
-  const video = document.querySelector(".eco-clothing-video");
-  const videoPlayBtn = document.querySelector(".eco-clothing-video-btn");
+const video = document.querySelector(".eco-clothing-video");
+const videoPlayBtn = document.querySelector(".eco-clothing-video-btn");
 
-  video.addEventListener("mouseenter", () => {
-    video.play();
-    videoPlayBtn.style.display = "none";
-  });
+if (video.paused) {
+  videoPlayBtn.style.display = "block";
+} else {
+  videoPlayBtn.style.display = "none";
+}
 
-  video.addEventListener("mouseleave", () => {
-    video.pause();
-    videoPlayBtn.style.display = "block";
-  });
+video.addEventListener("mouseenter", () => {
+  video.play();
+  videoPlayBtn.style.display = "none";
+});
+
+video.addEventListener("mouseleave", () => {
+  video.pause();
+  videoPlayBtn.style.display = "block";
+});
 
   //Videos
-  const playBtns = document.querySelectorAll(".video-play-btn");
-  const closeBtns = document.querySelectorAll(".video-close-btn");
-  const videoPlayers = document.querySelectorAll(".video-player");
+  
+  const playBtns = document.querySelectorAll('.video-play-btn');
+  const closeBtns = document.querySelectorAll('.video-close-btn');
+  const videoPlayers = document.querySelectorAll('.video-player');
 
   playBtns.forEach((btn, index) => {
-    const video = videoPlayers[index].querySelector(".video");
+  const video = videoPlayers[index].querySelector('.video');
 
-    function updateAriaLabel() {
-      btn.setAttribute(
-        "aria-label",
-        video.paused ? "Video abspielen" : "Video pausieren"
-      );
-    }
+  function updateAriaLabel() {
+    btn.setAttribute("aria-label", video.paused ? "Video abspielen" : "Video pausieren");
+  }
 
-    btn.addEventListener("click", () => {
-      btn.style.display = "none";
-      videoPlayers.forEach((player, playerIndex) => {
-        if (index === playerIndex) {
-          player.style.display = "block";
-          video.play();
-        } else {
-          const otherVideo = player.querySelector(".video");
-          otherVideo.pause();
-          player.style.display = "none";
-          btn.style.display = "block";
-        }
-      });
-      updateAriaLabel();
+  btn.addEventListener('click', () => {
+    playBtns.forEach((otherBtn, otherIndex) => {
+      if (otherIndex !== index) {
+        otherBtn.style.display = "block";
+        const otherVideo = videoPlayers[otherIndex].querySelector('.video');
+        otherVideo.pause();
+        videoPlayers[otherIndex].style.display = 'none';
+      }
     });
 
-    closeBtns[index].addEventListener("click", () => {
-      video.pause();
-      videoPlayers[index].style.display = "none";
-      btn.style.display = "block";
-    });
-
-    video.addEventListener("ended", () => {
-      videoPlayers[index].style.display = "none";
-      btn.style.display = "block";
-    });
-
+    btn.style.display = "none";
+    videoPlayers[index].style.display = 'block';
+    video.play();
     updateAriaLabel();
   });
+
+  closeBtns[index].addEventListener('click', () => {
+    video.pause();
+    videoPlayers[index].style.display = 'none';
+    btn.style.display = "block";
+    updateAriaLabel(); // Update aria-label when video is paused
+  });
+
+  video.addEventListener('ended', () => {
+    videoPlayers[index].style.display = 'none';
+    btn.style.display = "block";
+    updateAriaLabel(); // Update aria-label when video ends
+  });
+
+  updateAriaLabel();
+});
 
   //Animation Item Five
   const itemFiveTitle = document.querySelector(".item-5-title");
@@ -322,46 +304,6 @@ document.addEventListener("DOMContentLoaded", function () {
     zoomItemFive.reverse();
   });
 
-  //Animation Iten Ten
-  // const itemTen = [
-  //   "./assets/ten.webp",
-  //   "./assets/ten-two.webp",
-  //   "./assets/ten-three.webp",
-  //   "./assets/ten-four.webp",
-  // ];
-
-  // let item = 0;
-
-  // function changeItemTen() {
-  //   const itemTenImg = document.querySelector(".item-10-img");
-  //   itemTenImg.src = itemTen[item];
-  //   item++;
-  //   if (item >= itemTen.length) {
-  //     item = 0;
-  //   }
-  // }
-
-  // setInterval(changeItemTen, 2000);
-
-  // const itemTenMobile = [
-  //   "./assets/ten.webp",
-  //   "./assets/ten-two.webp",
-  //   "./assets/ten-three.webp",
-  //   "./assets/ten-four.webp",
-  // ];
-
-  // let itemMobile = 0;
-
-  // function changeItemTenMobile() {
-  //   const itemTenImg = document.querySelector(".item-10-img-mobile");
-  //   itemTenImg.src = itemTenMobile[itemMobile];
-  //   itemMobile++;
-  //   if (itemMobile >= itemTenMobile.length) {
-  //     itemMobile = 0;
-  //   }
-  // }
-
-  // setInterval(changeItemTenMobile, 2000);
 
   function startItemsLoop(isMobile) {
     const itemClass = isMobile ? "item-10-img-mobile" : "item-10-img";
@@ -424,18 +366,6 @@ document.addEventListener("DOMContentLoaded", function () {
   itemFifteen.addEventListener("mouseleave", () => {
     zoomItemFifteen.reverse();
   });
-
-  // video.addEventListener('mouseleave', () => {
-  //   if (!video.paused) {
-  //     btn.style.display = "none";
-  //   }
-  // });
-
-  // video.addEventListener('mouseenter', () => {
-  //   if (!video.paused) {
-  //     btn.style.display = "flex";
-  //   }
-  // });
 });
 
 //Switch sources based on screen size
@@ -456,3 +386,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   updateVideoSource();
 });
+
+ document.addEventListener('DOMContentLoaded', function() {
+        grecaptcha.ready(function() {
+            grecaptcha.execute('6Lf9jhcqAAAAAMM1TIqC5Hs77S6sYV5Wzdg0wBy5', {action: 'submit'}).then(function(token) {
+                document.getElementById('g-recaptcha-response').value = token;
+            });
+        });
+    });

@@ -387,10 +387,26 @@ document.addEventListener("DOMContentLoaded", function () {
   updateVideoSource();
 });
 
- document.addEventListener('DOMContentLoaded', function() {
-        grecaptcha.ready(function() {
-            grecaptcha.execute('6Lf9jhcqAAAAAMM1TIqC5Hs77S6sYV5Wzdg0wBy5', {action: 'submit'}).then(function(token) {
-                document.getElementById('g-recaptcha-response').value = token;
-            });
+// reCAPTCHA v3: Token erst beim Absenden holen.
+// Ein Token ist nur 2 Minuten gültig — beim Seitenaufruf geholt,
+// war er abgelaufen, wenn jemand länger am Text geschrieben hat.
+document.addEventListener("DOMContentLoaded", function () {
+  const RECAPTCHA_SITE_KEY = "6Lf9jhcqAAAAAMM1TIqC5Hs77S6sYV5Wzdg0wBy5";
+  const form = document.querySelector('form[action="/form-handler.php"]');
+  if (!form) return;
+
+  form.addEventListener("submit", function (event) {
+    if (form.dataset.tokenReady === "1") return;
+    event.preventDefault();
+
+    grecaptcha.ready(function () {
+      grecaptcha
+        .execute(RECAPTCHA_SITE_KEY, { action: "submit" })
+        .then(function (token) {
+          document.getElementById("g-recaptcha-response").value = token;
+          form.dataset.tokenReady = "1";
+          form.submit();
         });
     });
+  });
+});

@@ -2595,3 +2595,33 @@ footer {
     height: 33.73px;
   }
 }
+
+/* ---------- Bewegung reduzieren ----------
+   Für Besucher mit der Systemeinstellung "Bewegung reduzieren"
+   (Windows: Animationseffekte aus, macOS/iOS: Bewegung reduzieren). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  /* Partner-Logos: statt Laufband alle Logos ruhig nebeneinander */
+  .marquee-content {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.5rem;
+  }
+
+  .marquee-content[aria-hidden="true"] {
+    display: none;
+  }
+}

@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // Nutzer, die in ihrem System "Bewegung reduzieren" eingestellt haben
+  // (Windows: Animationseffekte aus, macOS/iOS: Bewegung reduzieren),
+  // sehen die Seite ohne automatische Animationen.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const menuToggle = document.querySelector(".menu-toggle");
   const navMobile = document.querySelector(".nav-mobile-wrapper");
   const navItems = document.querySelectorAll(".nav-item-mobile");
@@ -8,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     .timeline({ paused: true, reversed: true })
     .from(".nav-mobile-wrapper", {
       xPercent: -100,
-      duration: 0.8,
+      duration: reduceMotion ? 0 : 0.8,
       ease: "power2.out",
     });
 
@@ -50,6 +55,19 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   //Header Animation - Animated Text
+  if (reduceMotion) {
+    // Ohne Animation sofort den Endzustand zeigen: Header sichtbar, Video verkleinert
+    gsap.set(".animated-text", { display: "none" });
+    gsap.set("header", { opacity: 1 });
+    gsap.set(".welcome-video", { scaleY: 0.9, scaleX: 0.9, yPercent: 15, borderRadius: "2em" });
+    gsap.set(".banner", { paddingBottom: "10%" });
+
+    // Hintergrundvideo nicht automatisch abspielen
+    const welcomeVideo = document.querySelector(".welcome-video");
+    welcomeVideo.autoplay = false;
+    welcomeVideo.removeAttribute("autoplay");
+    welcomeVideo.pause();
+  } else {
   const headerAnimation = gsap
     .timeline()
 
@@ -98,6 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const animatedText = document.querySelector(".animated-text");
 
   setTimeout(() => (animatedText.style.display = "none"), 8000);
+  }
 
   //Change Header Height on Scroll
   window.addEventListener("scroll", headerHeight);
@@ -123,6 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
     slidesPerView: "auto",
     spaceBetween: 100,
     initialSlide: 2,
+    speed: reduceMotion ? 0 : 300,
     coverflowEffect: {
       rotate: 0,
       stretch: 0,
@@ -172,10 +192,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  setInterval(changeHoody, 1000);
+  if (!reduceMotion) setInterval(changeHoody, 1000);
 
   //Circular Text
-  gsap.to(".circular-text", {
+  if (!reduceMotion) gsap.to(".circular-text", {
     rotation: 360,
     duration: 9,
     repeat: -1,
@@ -325,7 +345,7 @@ video.addEventListener("mouseleave", () => {
       }
     }
 
-    setInterval(changeItemTen, 2000);
+    if (!reduceMotion) setInterval(changeItemTen, 2000);
   }
 
   startItemsLoop(); // desktop

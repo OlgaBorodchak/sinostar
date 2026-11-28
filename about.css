@@ -379,3 +379,20 @@ p {
     width: 70%;
   }
 }
+/* ---------- Bewegung reduzieren ----------
+   Für Besucher mit der Systemeinstellung "Bewegung reduzieren"
+   (Windows: Animationseffekte aus, macOS/iOS: Bewegung reduzieren). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

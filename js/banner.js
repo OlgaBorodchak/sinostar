@@ -1,24 +1,11 @@
 import { reduceMotion } from "./utils.js";
 
-const MOBILE_VIDEO_WIDTH = 480;
 const VIDEO_GAP = 16;
-
-function chooseVideoSource(video) {
-  const suffix = window.innerWidth <= MOBILE_VIDEO_WIDTH ? "_mobile" : "";
-  const [webm, mp4] = video.querySelectorAll("source");
-
-  webm.src = `./assets/welcome_video${suffix}.webm`;
-  mp4.src = `./assets/welcome_video${suffix}.mp4`;
-  video.load();
-}
 
 export function initBanner() {
   const header = document.querySelector("header");
   const video = document.querySelector(".welcome-video");
   const animatedText = document.querySelector(".animated-text");
-
-  if (reduceMotion) video.removeAttribute("autoplay");
-  chooseVideoSource(video);
 
   const bannerPaddingTop = () =>
     Math.max(0, header.offsetHeight + VIDEO_GAP - video.offsetHeight * 0.2) + "px";
@@ -31,6 +18,8 @@ export function initBanner() {
     gsap.set(header, { opacity: 1 });
     gsap.set(video, videoEndState);
     gsap.set(".banner", bannerEndState);
+    video.removeAttribute("autoplay");
+    video.pause();
     return;
   }
 

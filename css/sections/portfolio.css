@@ -3,34 +3,36 @@
   padding-top: clamp(3rem, 10vw + 1rem, 10rem);
 }
 
-.deco-element-sphere-two {
-  position: absolute;
-  top: 0;
-  left: 61%;
-  background: url(../../assets/deco_element_sphere_two.webp) no-repeat;
-  background-size: contain;
-  height: clamp(7.125rem, 10.703vw + 1.867rem, 11.5rem);
-  width: clamp(7.125rem, 12.538vw + 0.966rem, 12.25rem);
-}
-
+.deco-element-sphere-two,
+.deco-element-sphere-three,
 .deco-element-sphere-four {
   position: absolute;
-  right: 0;
-  top: 0;
-  background: url(../../assets/deco_element_sphere_four.webp) no-repeat;
+  background-repeat: no-repeat;
   background-size: contain;
-  background-position: top right;
-  height: clamp(10rem, 25.54vw + 4.014rem, 27rem);
-  width: clamp(12.5rem, 8.92vw + 10.409rem, 18.438rem);
+}
+
+.deco-element-sphere-two {
+  top: 0;
+  left: 61%;
+  width: clamp(7.125rem, 12.538vw + 0.966rem, 12.25rem);
+  height: clamp(7.125rem, 10.703vw + 1.867rem, 11.5rem);
+  background-image: url(../../assets/deco_element_sphere_two.webp);
 }
 
 .deco-element-sphere-three {
-  position: absolute;
   bottom: 0;
-  background: url(../../assets/deco_element_sphere_three.webp) no-repeat;
-  background-size: contain;
-  height: clamp(10.75rem, 9.39vw + 8.549rem, 17rem);
   width: clamp(11.75rem, 9.39vw + 9.549rem, 18rem);
+  height: clamp(10.75rem, 9.39vw + 8.549rem, 17rem);
+  background-image: url(../../assets/deco_element_sphere_three.webp);
+}
+
+.deco-element-sphere-four {
+  top: 0;
+  right: 0;
+  width: clamp(12.5rem, 8.92vw + 10.409rem, 18.438rem);
+  height: clamp(10rem, 25.54vw + 4.014rem, 27rem);
+  background-image: url(../../assets/deco_element_sphere_four.webp);
+  background-position: top right;
 }
 
 .swiper-carousel {
@@ -39,9 +41,11 @@
 }
 
 .slide-content {
+  --slide-size: clamp(14.5rem, 20.282vw + 9.746rem, 28rem);
+
   position: relative;
-  max-width: clamp(14.5rem, 20.282vw + 9.746rem, 28rem);
-  height: clamp(14.5rem, 20.282vw + 9.746rem, 28rem);
+  max-width: var(--slide-size);
+  height: var(--slide-size);
   border-radius: 1.5em;
   overflow: hidden;
 }
@@ -54,14 +58,13 @@
   object-fit: cover;
 }
 
-.slide-content .border,
 .border {
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .slide-title {
   color: var(--color-white);
-  font-size: var(--text-body);;
+  font-size: var(--text-body);
   font-weight: 700;
   position: absolute;
   top: 1.5em;
@@ -150,7 +153,6 @@
 }
 
 @media (max-width: 860px) {
-  
   .align-text {
     left: 40%;
   }

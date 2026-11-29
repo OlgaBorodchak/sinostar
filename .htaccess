@@ -26,6 +26,11 @@
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
+# Schriftarten mit dem richtigen Typ ausliefern
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+</IfModule>
+
 # Browser-Cache
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -39,6 +44,7 @@
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType video/webm "access plus 1 year"
   ExpiresByType video/mp4 "access plus 1 year"
 </IfModule>

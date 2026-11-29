@@ -2,37 +2,39 @@
   position: relative;
 }
 
-.deco-element-sphere-five {
-  background: url(./assets/deco_element_sphere_five.webp) no-repeat;
-  background-size: contain;
-  background-position: right;
-  height: 47em;
-  width: 47.625em;
+.deco-element-sphere-five,
+.deco-element-sphere-six,
+.eco-clothing-deco-elem-one-mobile,
+.eco-clothing-deco-elem-two-mobile,
+.eco-clothing-deco-elem-three-mobile {
   position: absolute;
+  background-repeat: no-repeat;
+}
+
+.deco-element-sphere-five {
   top: 15%;
   right: 0;
+  width: 47.625em;
+  height: 47em;
+  background-image: url(./assets/deco_element_sphere_five.webp);
+  background-size: contain;
+  background-position: right;
 }
 
 .deco-element-sphere-six {
-  background: url(./assets/deco_element_sphere_six.webp) no-repeat;
-  background-size: cover;
-  width: 35em;
-  height: 34em;
-  position: absolute;
   top: 0;
   left: 0;
-}
-
-.col-2 {
-  display: flex;
-  justify-content: space-between;
+  width: 35em;
+  height: 34em;
+  background-image: url(./assets/deco_element_sphere_six.webp);
+  background-size: cover;
 }
 
 .left-side,
 .right-side {
+  position: relative;
   display: flex;
   flex-direction: column;
-  position: relative;
 }
 
 .left-side {
@@ -48,10 +50,10 @@
 }
 
 .left-side-title h2 {
-  color: var(--color-text);
   font-size: clamp(1.25rem, 3.944vw + 0.326rem, 3.875rem);
   font-weight: 500;
   line-height: 130%;
+  color: var(--color-text);
 }
 
 .left-side-subtitle {
@@ -60,21 +62,21 @@
 }
 
 .left-side-subtitle h3 {
-  color: var(--color-text-muted);
   font-size: var(--text-body);
   font-weight: 400;
   line-height: 140%;
   letter-spacing: 3.2px;
   text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .hoody-img {
+  z-index: 1;
   display: none;
   width: 100%;
   max-width: 28em;
   height: auto;
   object-fit: cover;
-  z-index: 1;
 }
 
 .hoody-img.is-visible {
@@ -85,8 +87,8 @@
   position: absolute;
   top: 53%;
   left: 50%;
-  width: 8.57em;
   z-index: 2;
+  width: 8.57em;
   height: auto;
 }
 
@@ -97,30 +99,30 @@
 }
 
 .right-side-img {
-  border-radius: 2em;
   width: 100%;
   overflow: hidden;
+  border-radius: 2em;
 }
 
 .right-side-img img {
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: 2em;
   object-fit: cover;
+  border-radius: 2em;
 }
 
 .right-side-video {
-  width: 100%;
-  max-width: 28em;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   position: absolute;
   bottom: 2%;
   left: -5%;
-  transition: all 0.5s ease-in-out;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 28em;
+  transition: all 0.5s ease-in-out;
 }
 
 .right-side-video:hover {
@@ -131,8 +133,8 @@
   display: block;
   max-width: 100%;
   height: fit-content;
-  border-radius: 10px;
   object-fit: contain;
+  border-radius: 10px;
   cursor: pointer;
 }
 
@@ -140,27 +142,20 @@
   position: absolute;
   top: 43%;
   left: 45%;
-  cursor: pointer;
+  width: 24px;
+  height: 24px;
   background: url(./assets/icon-play.svg) no-repeat;
   background-size: cover;
-  width: 24px;
-  height: 24px;
+  cursor: pointer;
   pointer-events: none;
-}
-
-.video-pause-btn {
-  background: url(./assets/pause-icon.svg) no-repeat;
-  background-size: cover;
-  width: 24px;
-  height: 24px;
 }
 
 .deco-element-line {
   width: 15.25em;
   height: 0.5em;
-  background-color: hsla(57, 17%, 21%, 1);
-  border-radius: 0.3em;
   margin-top: 1.3em;
+  border-radius: 0.3em;
+  background-color: hsla(57, 17%, 21%, 1);
 }
 
 @media (max-width: 1440px) {
@@ -189,8 +184,8 @@
 
 @media (max-width: 1024px) {
   .right-side-video {
-    width: 90%;
     bottom: 0;
+    width: 90%;
   }
 }
 
@@ -243,8 +238,8 @@
   }
 
   .left-side-subtitle {
-    width: 17em;
     order: 3;
+    width: 17em;
     margin-block: 2.4em 1.3em;
   }
 
@@ -253,24 +248,21 @@
   }
 
   .circular-text {
-    width: 7.5em;
     top: 25%;
     left: 60%;
+    width: 7.5em;
   }
 
   .right-side-img,
-  .right-side-img img {
+  .right-side-img img,
+  .eco-clothing-video {
     border-radius: 1em;
   }
 
   .right-side-video {
-    width: 85%;
-    left: 8%;
     bottom: -7%;
-    border-radius: 1em;
-  }
-
-  .eco-clothing-video {
+    left: 8%;
+    width: 85%;
     border-radius: 1em;
   }
 
@@ -283,40 +275,38 @@
     height: 3px;
   }
 
+  .eco-clothing-deco-elem-one-mobile,
+  .eco-clothing-deco-elem-two-mobile,
   .eco-clothing-deco-elem-three-mobile {
-    background: url(./assets/eco_clothing_deco_element_three_mobile.webp)
-      no-repeat;
-    background-size: contain;
-    background-position: right;
-    width: 100px;
-    height: 98px;
-    position: absolute;
-    top: 10%;
-    right: 0;
-    z-index: 2;
-  }
-
-  .eco-clothing-deco-elem-two-mobile {
-    background: url(./assets/eco_clothing_deco_element_two_mobile.webp)
-      no-repeat;
-    background-size: contain;
-    width: 43px;
-    height: 41px;
-    position: absolute;
-    top: 20%;
-    left: 15%;
     z-index: 2;
   }
 
   .eco-clothing-deco-elem-one-mobile {
-    background: url(./assets/eco_clothing_deco_element_one_mobile.png) no-repeat;
-    background-size: cover;
-    width: 131px;
-    height: 268px;
-    position: absolute;
     top: -7%;
     left: 0;
-    z-index: 2;
+    width: 131px;
+    height: 268px;
+    background-image: url(./assets/eco_clothing_deco_element_one_mobile.png);
+    background-size: cover;
+  }
+
+  .eco-clothing-deco-elem-two-mobile {
+    top: 20%;
+    left: 15%;
+    width: 43px;
+    height: 41px;
+    background-image: url(./assets/eco_clothing_deco_element_two_mobile.webp);
+    background-size: contain;
+  }
+
+  .eco-clothing-deco-elem-three-mobile {
+    top: 10%;
+    right: 0;
+    width: 100px;
+    height: 98px;
+    background-image: url(./assets/eco_clothing_deco_element_three_mobile.webp);
+    background-size: contain;
+    background-position: right;
   }
 }
 
@@ -328,7 +318,7 @@
 
 @media (max-width: 320px) {
   .circular-text {
-    width: 5em;
     left: 55%;
+    width: 5em;
   }
 }

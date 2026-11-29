@@ -35,3 +35,8 @@
     padding-inline: 1.25em;
   }
 }
+
+.col-2 {
+  display: flex;
+  justify-content: space-between;
+}

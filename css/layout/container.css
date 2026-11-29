@@ -1,0 +1,9 @@
+/* Container (Inhaltsbreite und Seitenränder) */
+
+.container {
+  width: 100%;
+  max-width: 90em;
+  margin: 0 auto;
+  padding-block: clamp(1.875rem, 8.036vw + 0.268rem, 7.5rem);
+  padding-inline: 10em;
+}

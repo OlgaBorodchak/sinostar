@@ -1,0 +1,44 @@
+/* Unsere Werte (Icons) */
+
+#icons-section {
+  background-color: hsla(103, 6%, 75%, 0.3);
+  padding-block: 4.6875em;
+}
+
+.icons {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 90em;
+  margin: 0 auto;
+  padding: 3.75em 2em;
+}
+
+.icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icon-title {
+  color: hsla(105, 6%, 13%, 1);
+  font-size: clamp(0.875rem, 0.188vw + 0.831rem, 1rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1.5em;
+}
+
+.icon-img {
+  display: block;
+  /* width: 100%; */
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+.eco {
+  padding-bottom: 1.5em;
+}

@@ -14,5 +14,6 @@
 @import url("sections/catalogs.css");
 @import url("sections/contact.css");
 @import url("layout/footer.css");
+@import url("components/cookie-banner.css");
 @import url("base/accessibility.css");
 @import url("base/motion.css");

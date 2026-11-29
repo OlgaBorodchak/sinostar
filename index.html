@@ -55,7 +55,6 @@
     <script src="script.js" defer></script>
 	
     <!-- Google Analytics wird erst nach Zustimmung geladen (siehe cookie-consent.js) -->
-    <link rel="stylesheet" href="cookie-consent.css">
     <script src="cookie-consent.js" defer></script>
   </head>
   <body>
@@ -555,13 +554,13 @@
             <div class="form col-2">
               <form action="/form-handler.php" method="post">
               <label for="name" class="label">Dein Name / Firma</label>
-              <input class="input custom" type="text" id="name" name="name" placeholder="Geben Sie Ihren Namen ein" autocomplete="off" required/>
+              <input class="input" type="text" id="name" name="name" placeholder="Geben Sie Ihren Namen ein" autocomplete="off" required/>
         
               <label for="email" class="label">E-Mail</label>
-              <input class="input custom" type="email" id="email" name="email" placeholder="Geben Sie Ihre E-Mail-Adresse ein" autocomplete="off" required/>
+              <input class="input" type="email" id="email" name="email" placeholder="Geben Sie Ihre E-Mail-Adresse ein" autocomplete="off" required/>
         
               <label for="message" class="label">Nachricht</label>
-              <textarea class="input custom" cols="3" rows="12" name="message" id="message" placeholder="Geben Sie Ihre Nachricht ein" required></textarea>
+              <textarea class="input" cols="3" rows="12" name="message" id="message" placeholder="Geben Sie Ihre Nachricht ein" required></textarea>
         
               <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
         

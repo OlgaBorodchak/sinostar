@@ -209,7 +209,7 @@
     left: 0;
     width: 12.2em;
     height: 28.2em;
-    background-image: url(./assets/catalog-deco-element-one.webp);
+    background-image: url(../../assets/catalog-deco-element-one.webp);
   }
 
   .catalog-deco-element-two {
@@ -217,7 +217,7 @@
     right: 0;
     width: 5.1em;
     height: 16.2em;
-    background-image: url(./assets/catalog-deco-element-two.webp);
+    background-image: url(../../assets/catalog-deco-element-two.webp);
   }
 
   .catalogs {

@@ -41,7 +41,7 @@
 }
 
 #uber-uns {
-  background: url(./assets/deco_element_sphere_one.webp) no-repeat left center,
+  background: url(../../assets/deco_element_sphere_one.webp) no-repeat left center,
     linear-gradient(
       50deg,
       var(--color-sage-light) 5.33%,
@@ -71,7 +71,7 @@ h1 {
 }
 
 h1 span {
-  background-image: url(./assets/text_bg.webp);
+  background-image: url(../../assets/text_bg.webp);
   background-repeat: repeat;
   -webkit-background-clip: text;
   color: transparent;
@@ -81,7 +81,7 @@ h1 span {
 }
 
 .deco-element-container {
-  background: url(./assets/deco_element.webp) no-repeat;
+  background: url(../../assets/deco_element.webp) no-repeat;
   background-size: cover;
   width: clamp(12.188rem, 20vw + 2.188rem, 20.188rem);
   height: clamp(12.5rem, 20.625vw + 2.188rem, 20.75rem);
@@ -108,7 +108,7 @@ h1 span {
 
 @media (max-width: 860px) {
   #uber-uns {
-    background: url(./assets/deco_element_sphere_one_tablet.webp) no-repeat left
+    background: url(../../assets/deco_element_sphere_one_tablet.webp) no-repeat left
         center,
       linear-gradient(
         50deg,
@@ -126,7 +126,7 @@ h1 span {
 
 @media (max-width: 480px) {
   #uber-uns {
-    background: url(./assets/uber-uns-mobile-bg.webp) no-repeat center center,
+    background: url(../../assets/uber-uns-mobile-bg.webp) no-repeat center center,
       linear-gradient(
         50deg,
         var(--color-sage-light) 5.33%,

@@ -1,24 +1,3 @@
-header {
-  background-color: var(--color-black);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  opacity: 1;
-}
-
-#ligal-notice,
-#privacy-policy,
-#terms-conditions {
-  padding-top: 170px;
-}
-
-.container {
-  width: 100%;
-  max-width: 40em;
-  margin: 0 auto;
-  padding: 0 1.25em 1em;
-  overflow: hidden;
-}
-
 #privacy-policy .container {
   max-width: 69em;
 }

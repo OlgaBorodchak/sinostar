@@ -118,7 +118,7 @@ header {
 }
 
 .nav-list-mobile li:hover {
-  background: url(./assets/hover_deco_element.webp) no-repeat center right -13px,
+  background: url(../../assets/hover_deco_element.webp) no-repeat center right -13px,
     linear-gradient(
       90deg,
       rgba(72, 173, 55, 0.8) 6.92%,

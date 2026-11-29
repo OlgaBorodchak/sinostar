@@ -57,12 +57,22 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   //Header Animation - Animated Text
+  // Abstand über dem Startvideo: nach der Animation ist das Video auf 90 % verkleinert
+  // und um 15 % nach unten verschoben (Oberkante sinkt um 20 % der Höhe). Auf mittleren
+  // Breiten reicht das nicht, und der feste Header verdeckt den oberen Rand des Videos.
+  function bannerPaddingTop() {
+    const header = document.querySelector("header");
+    const video = document.querySelector(".welcome-video");
+    const gap = 16;
+    return Math.max(0, header.offsetHeight + gap - video.offsetHeight * 0.2) + "px";
+  }
+
   if (reduceMotion) {
     // Ohne Animation sofort den Endzustand zeigen: Header sichtbar, Video verkleinert
     gsap.set(".animated-text", { display: "none" });
     gsap.set("header", { opacity: 1 });
     gsap.set(".welcome-video", { scaleY: 0.9, scaleX: 0.9, yPercent: 15, borderRadius: "2em" });
-    gsap.set(".banner", { paddingBottom: "10%" });
+    gsap.set(".banner", { paddingTop: bannerPaddingTop, paddingBottom: "10%" });
 
     // Hintergrundvideo nicht automatisch abspielen
     const welcomeVideo = document.querySelector(".welcome-video");
@@ -108,6 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
     .to(
       ".banner",
       {
+        paddingTop: bannerPaddingTop,
         paddingBottom: "10%",
         duration: 2,
         ease: "none",

@@ -1343,6 +1343,16 @@ figure {
   padding-block: 0.625em 1.25em;
 }
 
+/* Link um das Katalogbild (ersetzt style="display: block") */
+.catalog-img-link {
+  display: block;
+}
+
+/* große Karten: Bild füllt die ganze Kartenhöhe */
+.catalog-style-one .catalog-img-link {
+  height: 100%;
+}
+
 .catalog-style-one img {
   display: flex;
   max-width: 100%;

@@ -13,7 +13,6 @@
 
 .catalog-style-one-mobile {
   border-radius: var(--radius-xl);
-  display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.25em;
@@ -177,13 +176,9 @@ a.catalog-style-one-mobile {
   stroke: var(--color-primary);
 }
 
-@media all and (max-width: 1200px) {
+@media (max-width: 1200px) {
   #catalogs .container {
     padding-inline: 7em;
-  }
-
-  .catalog-style-one img {
-    height: 100%;
   }
 
   .catalog-style-two img {
@@ -191,13 +186,13 @@ a.catalog-style-one-mobile {
   }
 }
 
-@media all and (max-width: 1024px) {
+@media (max-width: 1024px) {
   #catalogs .container {
     padding-inline: 4em;
   }
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   #catalogs .container {
     padding-inline: 2.8em;
   }
@@ -253,13 +248,13 @@ a.catalog-style-one-mobile {
   }
 }
 
-@media all and (max-width: 640px) {
+@media (max-width: 640px) {
   .catalogs {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   #catalogs .container {
     padding-inline: 2em;
   }
@@ -328,7 +323,7 @@ a.catalog-style-one-mobile {
   }
 }
 
-@media all and (max-width: 320px) {
+@media (max-width: 320px) {
   #catalogs .container {
     padding-inline: 1.25em;
   }

@@ -42,7 +42,7 @@
   height: auto;
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   .marquee {
     margin-top: 1.875em;
   }

@@ -40,13 +40,13 @@
   padding-bottom: 1.5em;
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   .icon-img {
     max-width: 4em;
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   .icons {
     flex-direction: column;
     gap: 4em;

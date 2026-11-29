@@ -163,7 +163,7 @@
   margin-top: 1.3em;
 }
 
-@media all and (max-width: 1440px) {
+@media (max-width: 1440px) {
   .deco-element-sphere-five {
     width: 37.625em;
     height: 37em;
@@ -175,7 +175,7 @@
   }
 }
 
-@media all and (max-width: 1200px) {
+@media (max-width: 1200px) {
   .deco-element-sphere-five {
     width: 27.625em;
     height: 27em;
@@ -187,14 +187,14 @@
   }
 }
 
-@media all and (max-width: 1024px) {
+@media (max-width: 1024px) {
   .right-side-video {
     width: 90%;
     bottom: 0;
   }
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   .left-side {
     flex-basis: 21.625em;
   }
@@ -223,7 +223,7 @@
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   .deco-element-sphere-five,
   .deco-element-sphere-six {
     display: none;
@@ -281,7 +281,6 @@
   .deco-element-line {
     width: 7.7em;
     height: 3px;
-    margin-top: 8.5px;
   }
 
   .eco-clothing-deco-elem-three-mobile {
@@ -321,16 +320,15 @@
   }
 }
 
-@media all and (max-width: 375px) {
+@media (max-width: 375px) {
   .circular-text {
     width: 6.5em;
   }
 }
 
-@media all and (max-width: 320px) {
+@media (max-width: 320px) {
   .circular-text {
     width: 5em;
-    top: 25%;
     left: 55%;
   }
 }

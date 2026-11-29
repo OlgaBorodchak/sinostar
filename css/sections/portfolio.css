@@ -149,7 +149,7 @@
   margin-left: 0.8em;
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   
   .align-text {
     left: 40%;
@@ -160,7 +160,7 @@
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   .deco-element-sphere-two,
   .deco-element-sphere-four,
   .btn-product-carousel {
@@ -177,7 +177,6 @@
 
   .slide-title {
     top: 1em;
-    left: 1.5em;
   }
 
   .pagination {

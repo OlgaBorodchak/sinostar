@@ -106,7 +106,7 @@ h1 span {
   text-wrap: pretty;
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   #uber-uns {
     background: url(./assets/deco_element_sphere_one_tablet.webp) no-repeat left
         center,
@@ -118,13 +118,13 @@ h1 span {
   }
 }
 
-@media all and (max-width: 768px) {
+@media (max-width: 768px) {
   #uber-uns .container {
     padding-right: 2em;
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   #uber-uns {
     background: url(./assets/uber-uns-mobile-bg.webp) no-repeat center center,
       linear-gradient(
@@ -136,7 +136,6 @@ h1 span {
   }
 
   .btn-text-wrapper {
-    display: flex;
     flex-direction: column-reverse;
     margin-top: 3em;
   }
@@ -157,7 +156,7 @@ h1 span {
   }
 }
 
-@media all and (max-width: 393px) {
+@media (max-width: 393px) {
   .par {
     width: 15em;
   }

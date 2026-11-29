@@ -75,13 +75,13 @@
   cursor: pointer;
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   .deco-line {
     width: 10em;
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   .videos {
     flex-direction: column;
   }

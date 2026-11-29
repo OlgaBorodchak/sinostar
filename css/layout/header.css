@@ -176,7 +176,7 @@ header {
   transform: translateY(-10px) rotate(-45deg);
 }
 
-@media all and (max-width: 1200px) {
+@media (max-width: 1200px) {
   header {
     padding-inline: 5.5em;
   }
@@ -190,7 +190,7 @@ header {
   }
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   header {
     padding-inline: 3.5em;
   }
@@ -209,7 +209,7 @@ header {
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   header {
     padding-inline: 2em;
   }

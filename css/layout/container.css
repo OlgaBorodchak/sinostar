@@ -6,31 +6,31 @@
   padding-inline: 10em;
 }
 
-@media all and (max-width: 1200px) {
+@media (max-width: 1200px) {
   .container {
     padding-inline: 7em;
   }
 }
 
-@media all and (max-width: 1024px) {
+@media (max-width: 1024px) {
   .container {
     padding-inline: 4em;
   }
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   .container {
     padding-inline: 2.8em;
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   .container {
     padding-inline: 2em;
   }
 }
 
-@media all and (max-width: 320px) {
+@media (max-width: 320px) {
   .container {
     padding-inline: 1.25em;
   }

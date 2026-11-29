@@ -145,27 +145,27 @@ a[href^="tel:"] {
   white-space: nowrap;
 }
 
-@media all and (min-width: 1441px) {
+@media (min-width: 1441px) {
   
   .footer-credit-480w {
     display: none;
   }
 }
 
-@media all and (max-width: 1440px) {
+@media (max-width: 1440px) {
   
   .footer-credit-480w {
     display: none;
   }
 }
 
-@media all and (max-width: 1200px) {
+@media (max-width: 1200px) {
   footer {
     padding-inline: 7em;
   }
 }
 
-@media all and (max-width: 1024px) {
+@media (max-width: 1024px) {
   footer {
     padding-inline: 4em;
   }
@@ -175,13 +175,13 @@ a[href^="tel:"] {
   }
 }
 
-@media all and (max-width: 860px) {
+@media (max-width: 860px) {
   footer {
     padding-inline: 2.8em;
   }
 }
 
-@media all and (max-width: 768px) {
+@media (max-width: 768px) {
   
   .footer-sinostar-logo {
     width: 50%;
@@ -196,25 +196,18 @@ a[href^="tel:"] {
   }
 }
 
-@media all and (max-width: 480px) {
+@media (max-width: 480px) {
   footer {
     padding-inline: 2em;
+    padding-block: 2em;
   }
 
   .footer-credit {
     display: none;
   }
 
-  footer {
-    padding-block: 2em;
-  }
-
   .footer-top {
     flex-direction: column;
-  }
-
-  .footer-bottom {
-    margin-top: 3em;
   }
 
   .footer-left-side {
@@ -238,7 +231,6 @@ a[href^="tel:"] {
   .page-links-list ul,
   .contact-list ul {
     margin-top: .5em;
-    width: fit-content;
   }
   
   .page-links-list ul li {
@@ -246,7 +238,7 @@ a[href^="tel:"] {
   }
 }
 
-@media all and (max-width: 320px) {
+@media (max-width: 320px) {
   footer {
     padding-inline: 1.25em;
   }

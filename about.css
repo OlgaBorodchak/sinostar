@@ -68,7 +68,8 @@ a {
   left: 70%;
   background: url(./assets/about_section_deco_element_five.webp) no-repeat bottom;
   background-size: contain;
-  width: 15em;
+  /* nie breiter als der Platz rechts davon, sonst horizontales Scrollen auf Tablets */
+  width: min(15em, 30%);
   height: 14em;
 } 
 
@@ -314,7 +315,7 @@ p {
   .deco-element-four {
     background: url(./assets/about_section_deco_element_four-mobile.webp) no-repeat;
     width: 8em;
-    hyphens: 24em;
+    height: 24em;
   }
 
   header {

@@ -1343,14 +1343,24 @@ figure {
   padding-block: 0.625em 1.25em;
 }
 
-/* Link um das Katalogbild (ersetzt style="display: block") */
-.catalog-img-link {
+/* Die ganze Katalogkarte ist ein Link (<a class="catalog-style-...">) */
+a.catalog-style-one,
+a.catalog-style-two,
+a.catalog-style-one-mobile {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* <a> ist standardmäßig inline; vor den Media Queries, damit display: none dort weiter greift */
+.catalog-style-one {
   display: block;
 }
 
-/* große Karten: Bild füllt die ganze Kartenhöhe */
-.catalog-style-one .catalog-img-link {
-  height: 100%;
+.catalog-style-one:focus-visible,
+.catalog-style-two:focus-visible,
+.catalog-style-one-mobile:focus-visible {
+  outline: 2px solid hsl(126, 14%, 27%);
+  outline-offset: 3px;
 }
 
 .catalog-style-one img {

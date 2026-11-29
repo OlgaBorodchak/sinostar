@@ -2,8 +2,8 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background-color: var(--color-black);
   overflow: hidden;
+  background-color: var(--color-black);
 }
 
 #welcome-video-container {
@@ -14,26 +14,19 @@
 .welcome-video {
   display: block;
   width: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 0;
   height: 100%;
   max-height: 1024px;
+  object-fit: cover;
 }
 
 .animated-text {
   position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: clamp(3rem, 18.028vw - 1.225rem, 15rem);
   font-family: inherit;
+  font-size: clamp(3rem, 18.028vw - 1.225rem, 15rem);
   font-weight: 800;
   color: var(--color-white);
   background: var(--color-black);
@@ -41,18 +34,14 @@
 }
 
 #uber-uns {
-  background: url(../../assets/deco_element_sphere_one.webp) no-repeat left center,
-    linear-gradient(
-      50deg,
-      var(--color-sage-light) 5.33%,
-      var(--color-sand-light) 94.04%
-    );
+  --uber-uns-gradient: linear-gradient(50deg, var(--color-sage-light) 5.33%, var(--color-sand-light) 94.04%);
+
+  background:
+    url(../../assets/deco_element_sphere_one.webp) no-repeat left center,
+    var(--uber-uns-gradient);
 }
 
 #uber-uns .container {
-  width: 100%;
-  max-width: 90em;
-  margin: 0 auto;
   padding-block: clamp(3.125rem, 6.573vw + 1.585rem, 7.5rem);
   padding-right: 3.75em;
 }
@@ -63,28 +52,26 @@
   align-items: center;
 }
 
-h1 {
-  color: var(--color-white);
-  font-weight: 800;
+#uber-uns h1 {
   font-size: var(--text-h1);
+  font-weight: 800;
   text-transform: uppercase;
+  color: var(--color-white);
 }
 
-h1 span {
-  background-image: url(../../assets/text_bg.webp);
-  background-repeat: repeat;
-  -webkit-background-clip: text;
+#uber-uns h1 span {
   color: transparent;
+  background-image: url(../../assets/text_bg.webp);
   background-position: top right;
-  font-weight: 800;
-  font-size: var(--text-h1);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .deco-element-container {
-  background: url(../../assets/deco_element.webp) no-repeat;
-  background-size: cover;
   width: clamp(12.188rem, 20vw + 2.188rem, 20.188rem);
   height: clamp(12.5rem, 20.625vw + 2.188rem, 20.75rem);
+  background: url(../../assets/deco_element.webp) no-repeat;
+  background-size: cover;
 }
 
 .btn-text-wrapper {
@@ -92,29 +79,25 @@ h1 span {
   margin-top: 4.75em;
 }
 
-.par {
+#uber-uns .par {
   width: 28em;
   margin-left: clamp(5rem, 39.286vw - 13.857rem, 21.5rem);
 }
 
-.par p {
-  color: var(--color-text-strong);
-  text-transform: uppercase;
-  font-weight: 600;
+#uber-uns .par p {
   font-size: var(--text-body);
+  font-weight: 600;
   line-height: 140%;
+  text-transform: uppercase;
   text-wrap: pretty;
+  color: var(--color-text-strong);
 }
 
 @media (max-width: 860px) {
   #uber-uns {
-    background: url(../../assets/deco_element_sphere_one_tablet.webp) no-repeat left
-        center,
-      linear-gradient(
-        50deg,
-        var(--color-sage-light) 5.33%,
-        var(--color-sand-light) 94.04%
-      );
+    background:
+      url(../../assets/deco_element_sphere_one_tablet.webp) no-repeat left center,
+      var(--uber-uns-gradient);
   }
 }
 
@@ -126,12 +109,9 @@ h1 span {
 
 @media (max-width: 480px) {
   #uber-uns {
-    background: url(../../assets/uber-uns-mobile-bg.webp) no-repeat center center,
-      linear-gradient(
-        50deg,
-        var(--color-sage-light) 5.33%,
-        var(--color-sand-light) 94.04%
-      );
+    background:
+      url(../../assets/uber-uns-mobile-bg.webp) no-repeat center center,
+      var(--uber-uns-gradient);
     background-size: cover;
   }
 
@@ -140,13 +120,13 @@ h1 span {
     margin-top: 3em;
   }
 
-  .par {
+  #uber-uns .par {
+    width: 18em;
     margin-left: 0;
     margin-bottom: 3em;
-    width: 18em;
   }
 
-  .par p {
+  #uber-uns .par p {
     font-size: 0.875em;
     font-feature-settings: "cpsp" on, "case" on;
   }
@@ -157,7 +137,7 @@ h1 span {
 }
 
 @media (max-width: 393px) {
-  .par {
+  #uber-uns .par {
     width: 15em;
   }
 }

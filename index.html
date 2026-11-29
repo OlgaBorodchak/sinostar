@@ -98,12 +98,10 @@
       </header>
       <main id="main">
       <div class="banner">
-        <figure id="video-container">
+        <figure id="welcome-video-container">
           <video class="welcome-video" loop autoplay muted playsinline > 
-            <source src="./assets/welcome_video.mp4"  type="video/mp4"  />
-            <source src="./assets/welcome-video.webm" type="video/webm" />
-            <source src="./assets/welcome_video_mobile.mp4"  type="video/mp4"  />
-            <source src="./assets/welcome_video_mobile.webm" type="video/webm" />
+            <source src="./assets/welcome_video.webm" type="video/webm" />
+            <source src="./assets/welcome_video.mp4" type="video/mp4" />
           </video>
         </figure>
         <span class="animated-text">SINOSTAR</span>
@@ -114,7 +112,7 @@
               <h1>WIR FÖRDERN <br>
                 <span>POSITIVE <br>Veränderungen</span>
               </h1>
-              <div class="deco-element-container">
+              <div class="deco-element-container" aria-hidden="true">
               </div>
             </div>
             <div class="btn-text-wrapper">
@@ -139,7 +137,7 @@
                 </svg>     
               </a>
               <div class="par">
-                <p>mit attraktiven  Geschenken, die Unternehmen mit ihren Mitarbeitern
+                <p>mit attraktiven Geschenken, die Unternehmen mit ihren Mitarbeitern
                   und Kunden verbinden und gleichzeitig die Auswirkungen auf die Umwelt
                   minimieren
                 </p>
@@ -148,9 +146,9 @@
           </div>
         </section>
         <section id="product-portfolio">
-          <div class="deco-element-sphere-two"></div>
-          <div class="deco-element-sphere-three"></div>
-          <div class="deco-element-sphere-four"></div>
+          <div class="deco-element-sphere-two" aria-hidden="true"></div>
+          <div class="deco-element-sphere-three" aria-hidden="true"></div>
+          <div class="deco-element-sphere-four" aria-hidden="true"></div>
           <div class="section-title">
             <h2 class="title">Unser Produkt-Portfolio</h2>
             <h3 class="subtitle">Entdecken Sie die Möglichkeiten unseres Sortimentes</h3>
@@ -185,7 +183,7 @@
             <div class="pagination">
               <div class="swiper-pagination-dots"></div>
               <div class="btn-product-carousel">
-                <button type="button" class="swiper-btn-prev" aria-label="Vorschau">
+                <button type="button" class="swiper-btn-prev" aria-label="Vorheriges Slide">
                   <svg width="13" height="18" fill="none"><g filter="url(#shadow-2)"><path d="M9.857 1.714 4.143 8.37l5.714 5.916" stroke="#202738" stroke-width="2"/></g><defs><filter id="shadow-2" x=".791" y=".063" width="11.825" height="17.918" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="1"/><feGaussianBlur stdDeviation="1"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix values="0 0 0 0 0.26 0 0 0 0 0.244906 0 0 0 0 0.2314 0 0 0 0.33 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_1809_1508"/><feBlend in="SourceGraphic" in2="effect1_dropShadow_1809_1508" result="shape"/></filter></defs></svg>
                 </button>
                 <button type="button" class="swiper-btn-next" aria-label="Nächste">
@@ -219,7 +217,7 @@
         </section>
         <section id="partners">
           <h3 class="subtitle">UNSERE Business Partner</h3>
-          <div class="marquee  marquee-hover-pause">
+          <div class="marquee marquee-hover-pause" role="marquee" aria-label="Unsere Partner">
             <div class="marquee-content">
               <img class="partner-logo" src="./assets/partner-logo-one.png" width="140" height="108" alt="Senator Logo" loading="lazy" decoding="async">
               <img class="partner-logo" src="./assets/partner-logo-two.png" width="140" height="108" alt="Prodir Logo" loading="lazy" decoding="async">
@@ -241,11 +239,11 @@
           </div>
         </section>
         <section id="eco-clothing">
-          <div class="deco-element-sphere-five"></div>
-          <div class="deco-element-sphere-six"></div>
-          <div class="eco-clothing-deco-elem-three-mobile"></div>
-          <div class="eco-clothing-deco-elem-two-mobile"></div>
-          <div class="eco-clothing-deco-elem-one-mobile"></div>
+          <div class="deco-element-sphere-five" aria-hidden="true"></div>
+          <div class="deco-element-sphere-six" aria-hidden="true"></div>
+          <div class="eco-clothing-deco-elem-three-mobile" aria-hidden="true"></div>
+          <div class="eco-clothing-deco-elem-two-mobile" aria-hidden="true"></div>
+          <div class="eco-clothing-deco-elem-one-mobile" aria-hidden="true"></div>
           <div class="container">
             <div class="col-2 col">
               <div class="left-side">
@@ -277,15 +275,15 @@
                     </video>
                   </figure>
                   <button class="eco-clothing-video-btn" type="button" aria-label="Video abspielen"></button>
-                  <span class="deco-element-line"></span>  
+                  <span class="deco-element-line"></span>
                 </div>
               </div>
             </div>
           </div>
         </section>
                 <section id="product-gallery">
-          <div class="video-deco-elem-one"></div>
-          <div class="video-deco-elem-two"></div>
+          <div class="video-deco-elem-one" aria-hidden="true"></div>
+          <div class="video-deco-elem-two" aria-hidden="true"></div>
           <div class="container">
             <div class="section-title">
               <h2 class="title">Produkte Galerie</h2>
@@ -386,7 +384,7 @@
                 <div class="box-four-right">
                   <div class="grid-item item-13 hover">
                     <img class="hover-img" src="./assets/thirteen.webp" width="451" height="826" alt="Junge Menschen mit Rucksäcken von XD Design" loading="lazy" decoding="async">
-                    <img src="./assets/hover-thirteen.webp" width="451" height="826" alt="unger Mann mit einem Rucksack der Marke XD Design" loading="lazy" decoding="async">
+                    <img src="./assets/hover-thirteen.webp" width="451" height="826" alt="Junger Mann mit einem Rucksack der Marke XD Design" loading="lazy" decoding="async">
                     <div class="item-13-title">
                       <span>Nutze erneuerbare Materialien</span>
                       <img src="./assets/item-13-icon.svg" width="57" height="49" alt="CO2 Cloud-Logo" loading="lazy" decoding="async">
@@ -433,7 +431,7 @@
             </div>
             <div class="videos">
               <div class="video-container">
-                <img class="video-poster" src="./assets/video-poster-one.webp" width="480" height="268" alt="" loading="lazy" decoding="async">
+                <img class="video-poster" src="./assets/video-poster-one.webp" width="480" height="268" alt="Vorschau: Iqoniq Brand Story Video" loading="lazy" decoding="async">
                 <button class="video-play-btn" type="button" aria-label="Video abspielen"></button>
                 <span class="deco-line"></span>
                 <div class="video-player one">
@@ -447,7 +445,7 @@
                 </div> 
               </div>
               <div class="video-container">
-                <img class="video-poster" src="./assets/video-poster-two.webp" width="480" height="268" alt="" loading="lazy" decoding="async">
+                <img class="video-poster" src="./assets/video-poster-two.webp" width="480" height="268" alt="Vorschau: Urban Vitamin Brand Story Video" loading="lazy" decoding="async">
                 <button class="video-play-btn" type="button" aria-label="Video abspielen"></button>
                 <span class="deco-line"></span>
                 <div class="video-player two">
@@ -461,7 +459,7 @@
                 </div>
               </div>
               <div class="video-container">
-                <img class="video-poster" src="./assets/video-poster-three.webp" width="480" height="268" alt="" loading="lazy" decoding="async">
+                <img class="video-poster" src="./assets/video-poster-three.webp" width="480" height="268" alt="Vorschau: Ukiyo Brand Story Video" loading="lazy" decoding="async">
                 <button class="video-play-btn" type="button" aria-label="Video abspielen"></button>
                 <span class="deco-line"></span> 
                 <div class="video-player three">
@@ -478,8 +476,8 @@
           </div>
         </section>
         <section id="catalogs">
-          <div class="catalog-deco-element-one"></div>
-          <div class="catalog-deco-element-two"></div>
+          <div class="catalog-deco-element-one" aria-hidden="true"></div>
+          <div class="catalog-deco-element-two" aria-hidden="true"></div>
           <div class="container">
             <div class="section-title">
               <h2 class="title">Unsere E-Kataloge</h2>
@@ -564,7 +562,7 @@
         
               <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
         
-        <button class="form-btn" type="submit" aria-label="Absenden">Absenden
+        <button class="form-btn" type="submit">Absenden
             <svg width="11" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g filter="url(#shadow-4)">
                     <path d="m3 2 4 4.235L3 10" stroke="#fff" stroke-width="2"/>
@@ -584,7 +582,7 @@
             </svg>
         </button>
     </form>
-              <div class="contact-section-img"></div>
+              <div class="contact-section-img" aria-hidden="true"></div>
             </div>
           </div>
         </section>
@@ -594,11 +592,11 @@
           <div class="footer-top">
             <div class="footer-left-side">
               <img class="footer-sinostar-logo" src="./assets/sinostar_logo.svg" width="200" height="37" alt="sinostar logo" loading="lazy" decoding="async">
-              <img class="psi-logo" src="./assets/psi-logo.svg" width="97" height="48" alt="PCI Logo">
+              <img class="psi-logo" src="./assets/psi-logo.svg" width="97" height="48" alt="PSI Logo">
             </div>
             <div class="footer-right-side">
               <div class="page-links-list">
-                <span class="footer-right-side-title">Links</span>
+                <h3 class="footer-right-side-title">Links</h3>
                 <ul>
                   <li><a href="#uber-uns" class="list-item list-item-hover">Über uns</a></li>
                   <li><a href="about.html" class="list-item list-item-hover">Unsere Geschichte</a></li>
@@ -607,7 +605,7 @@
                 </ul>
               </div>
               <div class="contact-list">
-                <span class="footer-right-side-title">Kontakt</span>
+                <h3 class="footer-right-side-title">Kontakt</h3>
                 <ul>
                   <li class="list-item address-wrapper">Sinostar Michael Sitte Schulgasse 4 6900 Bregenz Österreich</li>
                   <li><a class="list-item" href="mailto:michael@sinostar.at">E-Mail: michael@sinostar.at</a></li>

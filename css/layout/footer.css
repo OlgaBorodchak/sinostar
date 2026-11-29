@@ -58,6 +58,7 @@ footer {
 }
 
 .footer-right-side-title {
+  display: inline;
   color: var(--color-white);
   font-size: var(--text-small);
   font-weight: 700;

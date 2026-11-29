@@ -1,0 +1,226 @@
+footer {
+  background-color: var(--color-black);
+  padding-inline: var(--gutter);
+  padding-block: 3.75em 2em;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 70em;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  width: 100%;
+}
+
+.footer-sinostar-logo {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+}
+
+.footer-left-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  flex: 1;
+  max-width: 40em;
+}
+
+.psi-logo {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.ligal-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 2.143vw + 1.071rem, 3rem);
+  margin-bottom: 1em;
+}
+
+.ligal-links a,
+.ligal-links .cookie-settings-link {
+  color: var(--color-white);
+  font-size: clamp(0.625rem, 0.376vw + 0.537rem, 0.875rem);
+  font-weight: 600;
+}
+
+.footer-right-side {
+  display: flex;
+  justify-content: center;
+}
+
+.footer-right-side-title {
+  color: var(--color-white);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.page-links-list {
+  margin-left: 2.8125em;
+  margin-right: clamp(2rem, 4.762vw - 0.286rem, 4rem);
+}
+
+.page-links-list,
+.contact-list {
+  width: 100%;
+  max-width: fit-content;
+}
+
+.contact-list {
+  position: relative;
+}
+
+.page-links-list ul,
+.contact-list ul {
+  margin-top: 2.7em;
+  width: fit-content;
+}
+
+.page-links-list ul li {
+  margin-bottom: 1em;
+}
+
+.contact-list ul li {
+  line-height: 24px;
+}
+
+.list-item {
+  margin-bottom: 1.3em;
+  list-style: none;
+  color: var(--color-white);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.address-wrapper {
+  width: 6.9em;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  margin-top: 3em;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-copyright {
+  color: var(--color-white);
+  font-size: clamp(0.625rem, 0.188vw + 0.581rem, 0.75rem);
+  font-weight: 300;
+}
+
+.footer-credit,
+.footer-credit-480w {
+  font-family: var(--font-accent);
+  font-size: var(--text-small);
+  font-weight: 400;
+  margin-right: 1em;
+  color: var(--color-white);
+}
+
+.footer-credit-480w {
+  display: none;
+}
+
+.footer-credit {
+  position: absolute;
+  bottom: -34%;
+  left: 0;
+}
+
+.footer-credit span {
+  font-weight: 500;
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  
+  .footer-credit {
+    bottom: -33%;
+  }
+}
+
+@media (max-width: 768px) {
+  
+  .footer-sinostar-logo {
+    width: 50%;
+  }
+
+  .psi-logo {
+    width: 90px;
+  }
+
+  .footer-credit {
+    bottom: -32%;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding-block: 2em;
+  }
+
+  .footer-credit {
+    display: none;
+  }
+
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .footer-left-side {
+    margin-bottom: 3em;
+  }
+
+  .footer-right-side {
+    justify-content: start;
+  }
+
+  .footer-credit-480w {
+    display: block;
+    margin-bottom: 1em;
+  }
+
+  .page-links-list {
+    margin-left: 0;
+    margin-right: 3em;
+  }
+
+  .page-links-list ul,
+  .contact-list ul {
+    margin-top: .5em;
+  }
+  
+  .page-links-list ul li {
+    margin-bottom: .5em;
+  }
+}
+
+@media (max-width: 320px) {
+  
+  .footer-sinostar-logo {
+    width: 115px;
+    height: 21px;
+  }
+
+  .psi-logo {
+    width: 67.86px;
+    height: 33.73px;
+  }
+}

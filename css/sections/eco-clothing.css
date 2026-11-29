@@ -1,0 +1,324 @@
+#eco-clothing {
+  position: relative;
+}
+
+.deco-element-sphere-five,
+.deco-element-sphere-six,
+.eco-clothing-deco-elem-one-mobile,
+.eco-clothing-deco-elem-two-mobile,
+.eco-clothing-deco-elem-three-mobile {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+
+.deco-element-sphere-five {
+  top: 15%;
+  right: 0;
+  width: 47.625em;
+  height: 47em;
+  background-image: url(../../assets/deco_element_sphere_five.webp);
+  background-size: contain;
+  background-position: right;
+}
+
+.deco-element-sphere-six {
+  top: 0;
+  left: 0;
+  width: 35em;
+  height: 34em;
+  background-image: url(../../assets/deco_element_sphere_six.webp);
+  background-size: cover;
+}
+
+.left-side,
+.right-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.left-side {
+  flex-basis: 34.25em;
+}
+
+.right-side {
+  flex-basis: 34em;
+}
+
+.left-side-title {
+  margin-bottom: 0.3em;
+}
+
+.left-side-title h2 {
+  font-size: clamp(1.25rem, 3.944vw + 0.326rem, 3.875rem);
+  font-weight: 500;
+  line-height: 130%;
+  color: var(--color-text);
+}
+
+.left-side-subtitle {
+  width: 22em;
+  margin-block: 1.25em 2.5em;
+}
+
+.left-side-subtitle h3 {
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.hoody-img {
+  z-index: 1;
+  display: none;
+  width: 100%;
+  max-width: 28em;
+  height: auto;
+  object-fit: cover;
+}
+
+.hoody-img.is-visible {
+  display: block;
+}
+
+.circular-text {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  z-index: 2;
+  width: 8.57em;
+  height: auto;
+}
+
+.iqoniq-logo {
+  position: absolute;
+  top: 7.2%;
+  left: 8%;
+}
+
+.right-side-img {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2em;
+}
+
+.right-side-img img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 2em;
+}
+
+.right-side-video {
+  position: absolute;
+  bottom: 2%;
+  left: -5%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 28em;
+  transition: all 0.5s ease-in-out;
+}
+
+.right-side-video:hover {
+  transform: scale(1.2);
+}
+
+.eco-clothing-video {
+  display: block;
+  max-width: 100%;
+  height: fit-content;
+  object-fit: contain;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.eco-clothing-video-btn {
+  position: absolute;
+  top: 43%;
+  left: 45%;
+  width: 24px;
+  height: 24px;
+  background: url(../../assets/icon-play.svg) no-repeat;
+  background-size: cover;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.deco-element-line {
+  width: 15.25em;
+  height: 0.5em;
+  margin-top: 1.3em;
+  border-radius: 0.3em;
+  background-color: hsla(57, 17%, 21%, 1);
+}
+
+@media (max-width: 1440px) {
+  .deco-element-sphere-five {
+    width: 37.625em;
+    height: 37em;
+  }
+
+  .deco-element-sphere-six {
+    width: 25em;
+    height: 24em;
+  }
+}
+
+@media (max-width: 1200px) {
+  .deco-element-sphere-five {
+    width: 27.625em;
+    height: 27em;
+  }
+
+  .deco-element-sphere-six {
+    width: 15em;
+    height: 14em;
+  }
+}
+
+@media (max-width: 1024px) {
+  .right-side-video {
+    bottom: 0;
+    width: 90%;
+  }
+}
+
+@media (max-width: 860px) {
+  .left-side {
+    flex-basis: 21.625em;
+  }
+
+  .right-side {
+    flex-basis: 24em;
+  }
+
+  .left-side-subtitle {
+    width: 20em;
+  }
+
+  .circular-text {
+    top: 45%;
+  }
+
+  .right-side-video {
+    bottom: 2%;
+    left: -6%;
+  }
+
+  .deco-element-line {
+    width: 9.5em;
+    height: 4px;
+    margin-top: 8.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .deco-element-sphere-five,
+  .deco-element-sphere-six {
+    display: none;
+  }
+
+  .col {
+    flex-direction: column;
+  }
+
+  .left-side {
+    flex-basis: auto;
+  }
+
+  .left-side-title {
+    width: 70%;
+    margin-bottom: 1.5em;
+  }
+
+  .left-side-subtitle {
+    order: 3;
+    width: 17em;
+    margin-block: 2.4em 1.3em;
+  }
+
+  .left-side-subtitle h3 {
+    text-transform: none;
+  }
+
+  .circular-text {
+    top: 25%;
+    left: 60%;
+    width: 7.5em;
+  }
+
+  .right-side-img,
+  .right-side-img img,
+  .eco-clothing-video {
+    border-radius: 1em;
+  }
+
+  .right-side-video {
+    bottom: -7%;
+    left: 8%;
+    width: 85%;
+    border-radius: 1em;
+  }
+
+  .eco-clothing-video-btn {
+    top: 40%;
+  }
+
+  .deco-element-line {
+    width: 7.7em;
+    height: 3px;
+  }
+
+  .eco-clothing-deco-elem-one-mobile,
+  .eco-clothing-deco-elem-two-mobile,
+  .eco-clothing-deco-elem-three-mobile {
+    z-index: 2;
+  }
+
+  .eco-clothing-deco-elem-one-mobile {
+    top: -7%;
+    left: 0;
+    width: 131px;
+    height: 268px;
+    background-image: url(../../assets/eco_clothing_deco_element_one_mobile.png);
+    background-size: cover;
+  }
+
+  .eco-clothing-deco-elem-two-mobile {
+    top: 20%;
+    left: 15%;
+    width: 43px;
+    height: 41px;
+    background-image: url(../../assets/eco_clothing_deco_element_two_mobile.webp);
+    background-size: contain;
+  }
+
+  .eco-clothing-deco-elem-three-mobile {
+    top: 10%;
+    right: 0;
+    width: 100px;
+    height: 98px;
+    background-image: url(../../assets/eco_clothing_deco_element_three_mobile.webp);
+    background-size: contain;
+    background-position: right;
+  }
+}
+
+@media (max-width: 375px) {
+  .circular-text {
+    width: 6.5em;
+  }
+}
+
+@media (max-width: 320px) {
+  .circular-text {
+    left: 55%;
+    width: 5em;
+  }
+}

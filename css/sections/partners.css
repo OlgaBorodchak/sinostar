@@ -1,0 +1,53 @@
+#partners {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: clamp(3rem, 6.009vw + 1.592rem, 7rem);
+}
+
+.marquee {
+  --gap: 20px;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: var(--gap);
+  margin-top: 2.5em;
+}
+
+.marquee-content {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: var(--gap);
+  min-width: 100%;
+  animation: scroll 20s linear infinite;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+.marquee-hover-pause:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+.partner-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 480px) {
+  .marquee {
+    margin-top: 1.875em;
+  }
+
+  .partner-logo {
+    width: 25vw;
+  }
+}

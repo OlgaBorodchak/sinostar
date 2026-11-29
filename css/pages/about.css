@@ -1,0 +1,104 @@
+body {
+  position: relative;
+}
+
+.deco-element-one,
+.deco-element-two,
+.deco-element-three,
+.deco-element-four,
+.deco-element-five {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.deco-element-one {
+  top: 0;
+  width: 14.5em;
+  height: 21em;
+  background-image: url(../../assets/about_section_deco_element_one.webp);
+}
+
+.deco-element-two {
+  top: 78%;
+  left: 11%;
+  width: 6em;
+  height: 6em;
+  background-image: url(../../assets/about_section_deco_element_two.webp);
+}
+
+.deco-element-three {
+  top: 0;
+  left: 70%;
+  width: 13em;
+  height: 14em;
+  background-image: url(../../assets/about_section_deco_element_three.webp);
+}
+
+.deco-element-four {
+  top: 17%;
+  right: 0;
+  width: 26em;
+  height: 30em;
+  background-image: url(../../assets/about_section_deco_element_four.webp);
+  background-position: right;
+}
+
+.deco-element-five {
+  bottom: 0;
+  left: 70%;
+  width: min(15em, 30%);
+  height: 14em;
+  background-image: url(../../assets/about_section_deco_element_five.webp);
+  background-position: bottom;
+}
+
+#about h1 {
+  margin-bottom: 1.5em;
+  font-size: clamp(1.25rem, 0.376vw + 1.162rem, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-align: center;
+  color: var(--color-text-strong);
+}
+
+#about p {
+  margin-bottom: 2em;
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--color-black);
+}
+
+@media (max-width: 860px) {
+  .deco-element-one {
+    width: 9em;
+    height: 10.5em;
+    background-image: url(../../assets/about_section_deco_element_one_mobile.webp);
+    background-size: auto;
+  }
+
+  .deco-element-four {
+    width: 8em;
+    height: 24em;
+    background-image: url(../../assets/about_section_deco_element_four-mobile.webp);
+    background-position: 0 0;
+    background-size: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .deco-element-two,
+  .deco-element-three {
+    display: none;
+  }
+
+  .deco-element-five {
+    left: 40%;
+    width: 11em;
+    height: 6em;
+    background-image: url(../../assets/about_section_deco_element_five_mobile.webp);
+    background-position: bottom left;
+    background-size: auto;
+  }
+}

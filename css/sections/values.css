@@ -1,0 +1,59 @@
+#icons-section {
+  background-color: hsla(103, 6%, 75%, 0.3);
+  padding-block: 4.6875em;
+}
+
+.icons {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 90em;
+  margin: 0 auto;
+  padding: 3.75em 2em;
+}
+
+.icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icon-title {
+  color: var(--color-text);
+  font-size: var(--text-ui);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1.5em;
+}
+
+.icon-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+.eco {
+  padding-bottom: 1.5em;
+}
+
+@media (max-width: 860px) {
+  .icon-img {
+    max-width: 4em;
+  }
+}
+
+@media (max-width: 480px) {
+  .icons {
+    flex-direction: column;
+    gap: 4em;
+    padding: 3.75em 2em 0 2em;
+  }
+
+  .icon-img {
+    max-width: 3em;
+  }
+}

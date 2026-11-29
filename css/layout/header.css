@@ -1,37 +1,15 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--scroll-padding, 95px);
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-  margin: 0 auto;
-  font-family: "Plus Jakarta Sans";
-  font-size: 1rem;
-}
-
-a {
-  text-decoration: none;
-}
-
-header { 
-  position: fixed; 
-  top: 0;
-  left: 0;
-  padding: 2em 10em;
-  display: flex;
+header {
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 100;
+  display: flex;
   width: 100%;
-  background-color:hsl(0, 0%, 0%);
-  transition: all .5s ease;
+  padding: 2em 10em;
+  background-color: var(--color-glass);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  opacity: 0;
+  transition: all 0.5s ease;
 }
 
 .nav-bar {
@@ -54,13 +32,13 @@ header {
 }
 
 .nav-list {
-  margin-left: 7em;
-  display: flex;  
+  display: flex;
+  gap: 4em;
+  margin-left: 11em;
   list-style: none;
 }
 
 .nav-list li {
-  margin-left: 4em;
   display: flex;
 }
 
@@ -68,21 +46,21 @@ header {
 .nav-item-mobile,
 .list-item-hover {
   position: relative;
-  color: hsl(0, 0%, 100%);
+  color: var(--color-white);
   font-weight: 600;
-  font-size: clamp(0.875rem, 0.188vw + 0.831rem, 1rem);
+  font-size: var(--text-ui);
 }
 
 .nav-item::after,
 .list-item-hover::after {
-  content: '';
+  content: "";
   position: absolute;
   height: 2px;
   left: 0;
   bottom: -2px;
   width: 0;
-  background: hsl(0, 0%, 100%);
-  transition: width .2s;
+  background: var(--color-white);
+  transition: width 0.2s;
 }
 
 .nav-item:hover::after,
@@ -92,19 +70,18 @@ header {
 
 .nav-mobile-wrapper {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0 auto auto 0;
   width: 100%;
   height: 100vh;
   overflow: hidden;
   background: linear-gradient(
     to right,
-    hsl(105, 6%, 13%) 0%,
-    hsl(105, 6%, 13%) 70.1%,
-    hsla(0, 0%, 0%, 0.185) 70%,
-    hsla(0, 0%, 0%, 0.185) 100%
+    var(--color-text) 0%,
+    var(--color-text) 70.1%,
+    var(--color-glass) 70%,
+    var(--color-glass) 100%
   );
-  display: flex;
+  display: none;
 }
 
 .bg-filter {
@@ -132,33 +109,30 @@ header {
 .nav-list-mobile {
   width: 100%;
   margin-top: 3em;
-} 
+}
 
 .nav-list-mobile li {
   list-style: none;
-  padding-block: .9em;
+  padding-block: 0.9em;
   padding-inline-start: clamp(3.875rem, 18.148vw + 0.245rem, 10rem);
 }
 
 .nav-list-mobile li:hover {
-  background: 
-    url(./assets/hover_deco_element.webp) no-repeat center right -13px,
-    linear-gradient(90deg, rgba(72, 173, 55, 0.80) 6.92%, rgba(72, 173, 55, 0.00) 100%);
-    background-size: contain;
-    cursor: pointer;
-}
-
-button {
-  background: none;
-  border: 1px solid transparent;
-  padding: 0;
+  background: url(../../assets/hover_deco_element.webp) no-repeat center right -13px,
+    linear-gradient(
+      90deg,
+      rgba(72, 173, 55, 0.8) 6.92%,
+      rgba(72, 173, 55, 0) 100%
+    );
+  background-size: contain;
+  cursor: pointer;
 }
 
 .menu-toggle {
   width: 3em;
   height: 2.8em;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   display: none;
   z-index: 1000;
 }
@@ -172,14 +146,14 @@ button {
   height: 100%;
   gap: 7px;
   background-color: rgba(217, 217, 217, 0.1);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .bar {
   width: 80%;
   height: 3px;
-  background-color: hsl(0, 0%, 100%);
-  border-radius: 4px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-sm);
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -200,66 +174,18 @@ button {
   transform: translateY(-10px) rotate(-45deg);
 }
 
-#ligal-notice {
-  padding-top: 170px;
-}
-
-.container {
-  width: 100%;
-  max-width: 40em;
-  padding-inline: 1.25em;
-  padding-bottom: 1em;
-  margin: 0 auto;
-  overflow: hidden;
-} 
-
-.poppins-semibold {
-  font-family: "Poppins", sans-serif;
-  font-weight: 600;
-  font-style: normal;
-}
-
-h1 {
-  font-size: 2.5em;
-  margin-bottom: .5em;
-}
-
-p {
-  margin-bottom: 1.3em;
-  font-weight: 400;
-  line-height: 140%;
-}
-
-.green-color {
-  color: hsla(75, 61%, 41%, 1);
-  text-decoration: underline;
-}
-
-.ul {
-  list-style: none;
-}
-
-.ul li {
-  margin-bottom: 1.3em;
-}
-
-@media all and (max-width: 1200px) {
-
+@media (max-width: 1200px) {
   header {
     padding-inline: 5.5em;
   }
 
   .nav-list {
-    margin-left: 5em;
-  }
-
-  .nav-list li {
-    margin-left: 3em;
+    gap: 3em;
+    margin-left: 8em;
   }
 }
 
-@media all and (max-width: 860px) {
-
+@media (max-width: 860px) {
   header {
     padding-inline: 3.5em;
   }
@@ -272,13 +198,13 @@ p {
     display: none;
   }
 
-  .menu-toggle {
+  .menu-toggle,
+  .nav-mobile-wrapper {
     display: block;
-  } 
+  }
 }
 
-@media all and (max-width: 480px) {
-
+@media (max-width: 480px) {
   header {
     padding-inline: 2em;
   }
@@ -289,10 +215,10 @@ p {
     border-radius: 2px;
   }
 
-  .bars { 
+  .bars {
     gap: 6px;
   }
-  
+
   .bar {
     height: 2px;
     border-radius: 2px;
@@ -301,31 +227,12 @@ p {
   .open-btn .top-line {
     transform: translateY(8px) rotate(45deg);
   }
-  
+
   .open-btn .bottom-line {
     transform: translateY(-8px) rotate(-45deg);
   }
 
   .sinostar-logo img {
     width: 70%;
-  }
-}
-
-
-/* ---------- Bewegung reduzieren ----------
-   Für Besucher mit der Systemeinstellung "Bewegung reduzieren"
-   (Windows: Animationseffekte aus, macOS/iOS: Bewegung reduzieren). */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
   }
 }

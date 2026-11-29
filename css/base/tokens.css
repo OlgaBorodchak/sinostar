@@ -1,0 +1,64 @@
+:root {
+  --color-white: hsl(0, 0%, 100%);
+  --color-black: hsl(0, 0%, 0%);
+
+  --color-text: hsl(105, 6%, 13%);
+  --color-text-strong: hsla(0, 0%, 4%, 1);
+  --color-text-subtle: #525850;
+  --color-text-muted: hsl(105, 5%, 33%);
+  --color-placeholder: hsl(105, 4%, 44%);
+
+  --color-primary: hsl(126, 14%, 27%);
+
+  --color-sage-light: hsla(136, 8%, 72%, 1);
+  --color-sand-light: hsla(51, 6%, 79%, 1);
+  --color-glass: hsla(0, 0%, 0%, 0.185);
+
+  --font-sans: "Plus Jakarta Sans";
+  --font-accent: Poppins;
+
+  --text-small: clamp(0.75rem, 0.188vw + 0.706rem, 0.875rem);
+  --text-body: clamp(0.75rem, 0.376vw + 0.662rem, 1rem);
+  --text-ui: clamp(0.875rem, 0.188vw + 0.831rem, 1rem);
+  --text-h2: clamp(1.25rem, 1.502vw + 0.898rem, 2.25rem);
+  --text-h1: clamp(1.75rem, 6.009vw + 0.342rem, 5.75rem);
+
+  --radius-sm: 4px;
+  --radius-md: 0.5em;
+  --radius-lg: 1.25em;
+  --radius-xl: 1.875em;
+
+  --gutter: 10em;
+
+  --shadow-card: 0px 4px 12px 0px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --gutter: 7em;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 4em;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --gutter: 2.8em;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 2em;
+  }
+}
+
+@media (max-width: 320px) {
+  :root {
+    --gutter: 1.25em;
+  }
+}

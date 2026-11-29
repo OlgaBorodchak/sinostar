@@ -1,5 +1,3 @@
-/* Footer */
-
 footer {
   background-color: var(--color-black);
   padding-inline: 10em;
@@ -143,8 +141,123 @@ footer {
   font-weight: 500;
 }
 
-/* Telefonnummer nie mitten in der Nummer umbrechen */
-
 a[href^="tel:"] {
   white-space: nowrap;
+}
+
+@media all and (min-width: 1441px) {
+  
+  .footer-credit-480w {
+    display: none;
+  }
+}
+
+@media all and (max-width: 1440px) {
+  
+  .footer-credit-480w {
+    display: none;
+  }
+}
+
+@media all and (max-width: 1200px) {
+  footer {
+    padding-inline: 7em;
+  }
+}
+
+@media all and (max-width: 1024px) {
+  footer {
+    padding-inline: 4em;
+  }
+  
+  .footer-credit {
+    bottom: -33%;
+  }
+}
+
+@media all and (max-width: 860px) {
+  footer {
+    padding-inline: 2.8em;
+  }
+}
+
+@media all and (max-width: 768px) {
+  
+  .footer-sinostar-logo {
+    width: 50%;
+  }
+
+  .psi-logo {
+    width: 90px;
+  }
+
+  .footer-credit {
+    bottom: -32%;
+  }
+}
+
+@media all and (max-width: 480px) {
+  footer {
+    padding-inline: 2em;
+  }
+
+  .footer-credit {
+    display: none;
+  }
+
+  footer {
+    padding-block: 2em;
+  }
+
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    margin-top: 3em;
+  }
+
+  .footer-left-side {
+    margin-bottom: 3em;
+  }
+
+  .footer-right-side {
+    justify-content: start;
+  }
+
+  .footer-credit-480w {
+    display: block;
+    margin-bottom: 1em;
+  }
+
+  .page-links-list {
+    margin-left: 0;
+    margin-right: 3em;
+  }
+
+  .page-links-list ul,
+  .contact-list ul {
+    margin-top: .5em;
+    width: fit-content;
+  }
+  
+  .page-links-list ul li {
+    margin-bottom: .5em;
+  }
+}
+
+@media all and (max-width: 320px) {
+  footer {
+    padding-inline: 1.25em;
+  }
+  
+  .footer-sinostar-logo {
+    width: 115px;
+    height: 21px;
+  }
+
+  .psi-logo {
+    width: 67.86px;
+    height: 33.73px;
+  }
 }

@@ -1,5 +1,3 @@
-/* Nachhaltige Bekleidung */
-
 #eco-clothing {
   position: relative;
 }
@@ -163,4 +161,176 @@
   background-color: hsla(57, 17%, 21%, 1);
   border-radius: 0.3em;
   margin-top: 1.3em;
+}
+
+@media all and (max-width: 1440px) {
+  .deco-element-sphere-five {
+    width: 37.625em;
+    height: 37em;
+  }
+
+  .deco-element-sphere-six {
+    width: 25em;
+    height: 24em;
+  }
+}
+
+@media all and (max-width: 1200px) {
+  .deco-element-sphere-five {
+    width: 27.625em;
+    height: 27em;
+  }
+
+  .deco-element-sphere-six {
+    width: 15em;
+    height: 14em;
+  }
+}
+
+@media all and (max-width: 1024px) {
+  .right-side-video {
+    width: 90%;
+    bottom: 0;
+  }
+}
+
+@media all and (max-width: 860px) {
+  .left-side {
+    flex-basis: 21.625em;
+  }
+
+  .right-side {
+    flex-basis: 24em;
+  }
+
+  .left-side-subtitle {
+    width: 20em;
+  }
+
+  .circular-text {
+    top: 45%;
+  }
+
+  .right-side-video {
+    bottom: 2%;
+    left: -6%;
+  }
+
+  .deco-element-line {
+    width: 9.5em;
+    height: 4px;
+    margin-top: 8.5px;
+  }
+}
+
+@media all and (max-width: 480px) {
+  .deco-element-sphere-five,
+  .deco-element-sphere-six {
+    display: none;
+  }
+
+  .col {
+    flex-direction: column;
+  }
+
+  .left-side {
+    flex-basis: auto;
+  }
+
+  .left-side-title {
+    width: 70%;
+    margin-bottom: 1.5em;
+  }
+
+  .left-side-subtitle {
+    width: 17em;
+    order: 3;
+    margin-block: 2.4em 1.3em;
+  }
+
+  .left-side-subtitle h3 {
+    text-transform: none;
+  }
+
+  .circular-text {
+    width: 7.5em;
+    top: 25%;
+    left: 60%;
+  }
+
+  .right-side-img,
+  .right-side-img img {
+    border-radius: 1em;
+  }
+
+  .right-side-video {
+    width: 85%;
+    left: 8%;
+    bottom: -7%;
+    border-radius: 1em;
+  }
+
+  .eco-clothing-video {
+    border-radius: 1em;
+  }
+
+  .eco-clothing-video-btn {
+    top: 40%;
+  }
+
+  .deco-element-line {
+    width: 7.7em;
+    height: 3px;
+    margin-top: 8.5px;
+  }
+
+  .eco-clothing-deco-elem-three-mobile {
+    background: url(./assets/eco_clothing_deco_element_three_mobile.webp)
+      no-repeat;
+    background-size: contain;
+    background-position: right;
+    width: 100px;
+    height: 98px;
+    position: absolute;
+    top: 10%;
+    right: 0;
+    z-index: 2;
+  }
+
+  .eco-clothing-deco-elem-two-mobile {
+    background: url(./assets/eco_clothing_deco_element_two_mobile.webp)
+      no-repeat;
+    background-size: contain;
+    width: 43px;
+    height: 41px;
+    position: absolute;
+    top: 20%;
+    left: 15%;
+    z-index: 2;
+  }
+
+  .eco-clothing-deco-elem-one-mobile {
+    background: url(./assets/eco_clothing_deco_element_one_mobile.png) no-repeat;
+    background-size: cover;
+    width: 131px;
+    height: 268px;
+    position: absolute;
+    top: -7%;
+    left: 0;
+    z-index: 2;
+  }
+}
+
+@media all and (max-width: 375px) {
+  .circular-text {
+    width: 6.5em;
+  }
+}
+
+@media all and (max-width: 320px) {
+  .circular-text {
+    width: 5em;
+    top: 25%;
+    left: 55%;
+  }
 }

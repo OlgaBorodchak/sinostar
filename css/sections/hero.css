@@ -1,5 +1,3 @@
-/* Startvideo und "Wir fördern positive Veränderungen" */
-
 .banner {
   position: relative;
   width: 100%;
@@ -106,4 +104,61 @@ h1 span {
   font-size: var(--text-body);
   line-height: 140%;
   text-wrap: pretty;
+}
+
+@media all and (max-width: 860px) {
+  #uber-uns {
+    background: url(./assets/deco_element_sphere_one_tablet.webp) no-repeat left
+        center,
+      linear-gradient(
+        50deg,
+        var(--color-sage-light) 5.33%,
+        var(--color-sand-light) 94.04%
+      );
+  }
+}
+
+@media all and (max-width: 768px) {
+  #uber-uns .container {
+    padding-right: 2em;
+  }
+}
+
+@media all and (max-width: 480px) {
+  #uber-uns {
+    background: url(./assets/uber-uns-mobile-bg.webp) no-repeat center center,
+      linear-gradient(
+        50deg,
+        var(--color-sage-light) 5.33%,
+        var(--color-sand-light) 94.04%
+      );
+    background-size: cover;
+  }
+
+  .btn-text-wrapper {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 3em;
+  }
+
+  .par {
+    margin-left: 0;
+    margin-bottom: 3em;
+    width: 18em;
+  }
+
+  .par p {
+    font-size: 0.875em;
+    font-feature-settings: "cpsp" on, "case" on;
+  }
+
+  .deco-element-container {
+    display: none;
+  }
+}
+
+@media all and (max-width: 393px) {
+  .par {
+    width: 15em;
+  }
 }

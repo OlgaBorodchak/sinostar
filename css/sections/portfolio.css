@@ -1,5 +1,3 @@
-/* Produkt-Portfolio (Karussell) */
-
 #product-portfolio {
   position: relative;
   padding-top: clamp(3rem, 10vw + 1rem, 10rem);
@@ -149,4 +147,48 @@
   font-size: 1rem;
   cursor: pointer;
   margin-left: 0.8em;
+}
+
+@media all and (max-width: 860px) {
+  
+  .align-text {
+    left: 40%;
+  }
+
+  .deco-element-sphere-two {
+    left: 58%;
+  }
+}
+
+@media all and (max-width: 480px) {
+  .deco-element-sphere-two,
+  .deco-element-sphere-four,
+  .btn-product-carousel {
+    display: none;
+  }
+
+  .swiper-carousel {
+    padding-top: 3em;
+  }
+  
+  .align-text {
+    left: 57%;
+  }
+
+  .slide-title {
+    top: 1em;
+    left: 1.5em;
+  }
+
+  .pagination {
+    padding-block: 1.5em;
+  }
+
+  .swiper-pagination-dots {
+    gap: 6px;
+  }
+
+  .swiper-pagination-bullet-active {
+    width: 3.875em;
+  }
 }

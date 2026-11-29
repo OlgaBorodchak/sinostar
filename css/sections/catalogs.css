@@ -1,5 +1,3 @@
-/* E-Kataloge */
-
 #catalogs .container {
   padding-inline: 7.5em;
 }
@@ -65,16 +63,12 @@
   padding-block: 0.625em 1.25em;
 }
 
-/* Die ganze Katalogkarte ist ein Link (<a class="catalog-style-...">) */
-
 a.catalog-style-one,
 a.catalog-style-two,
 a.catalog-style-one-mobile {
   color: inherit;
   text-decoration: none;
 }
-
-/* <a> ist standardmäßig inline; vor den Media Queries, damit display: none dort weiter greift */
 
 .catalog-style-one {
   display: block;
@@ -136,7 +130,6 @@ a.catalog-style-one-mobile {
   flex-direction: column;
   gap: 0.5em;
   padding-inline: 1.2em;
-  /* volle Kartenbreite: sonst wird kurzer Text (FIND MY) zentriert statt links ausgerichtet */
   align-self: stretch;
 }
 
@@ -182,4 +175,165 @@ a.catalog-style-one-mobile {
 
 .catalog-btn-wrap:hover svg path {
   stroke: var(--color-primary);
+}
+
+@media all and (max-width: 1200px) {
+  #catalogs .container {
+    padding-inline: 7em;
+  }
+
+  .catalog-style-one img {
+    height: 100%;
+  }
+
+  .catalog-style-two img {
+    height: 70%;
+  }
+}
+
+@media all and (max-width: 1024px) {
+  #catalogs .container {
+    padding-inline: 4em;
+  }
+}
+
+@media all and (max-width: 860px) {
+  #catalogs .container {
+    padding-inline: 2.8em;
+  }
+
+  .catalogs {
+    gap: 0.5em;
+  }
+
+  .catalog-style-one {
+    height: fit-content;
+  }
+
+  .catalog-style-two {
+    border-radius: 18.22px;
+    gap: 1em;
+    padding-inline: 0.38em;
+    padding-block: 0.38em 0.68em;
+  }
+
+  .catalog-style-one img {
+    height: auto;
+    border-radius: 18.22px;
+  }
+
+  .catalog-style-two img {
+    border-radius: 1.0625em;
+  }
+
+  .catalog-body-style-one {
+    border-radius: 0.75em;
+    margin: 0.38em;
+  }
+
+  .catalog-body-style-two {
+    padding-inline: 0.5em;
+  }
+
+  .catalog-btn-wrap {
+    border-radius: 6.073px;
+    width: 1.82em;
+    height: 1.82em;
+    padding: 0.45em;
+  }
+
+  .catalog-svg {
+    width: 100%;
+    height: 100%;
+    vertical-align: baseline;
+  }
+
+  .catalog-description {
+    text-wrap: initial;
+  }
+}
+
+@media all and (max-width: 640px) {
+  .catalogs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media all and (max-width: 480px) {
+  #catalogs .container {
+    padding-inline: 2em;
+  }
+
+  .catalog-deco-element-one {
+    position: absolute;
+    bottom: 1000px;
+    left: 0;
+    background: url(./assets/catalog-deco-element-one.webp) no-repeat;
+    background-size: cover;
+    width: 12.2em;
+    height: 28.2em;
+  }
+
+  .catalog-deco-element-two {
+    position: absolute;
+    bottom: 1650px;
+    right: 0;
+    background: url(./assets/catalog-deco-element-two.webp) no-repeat;
+    background-size: cover;
+    width: 5.1em;
+    height: 16.2em;
+  }
+
+  .catalogs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1em;
+    gap: 2em;
+  }
+
+  .catalog-style-one {
+    display: none;
+  }
+
+  .catalog-style-one-mobile {
+    display: flex;
+  }
+
+  .catalog-style-one-mobile,
+  .catalog-style-two {
+    flex: 0 0 270px;
+    padding-inline: 0.625em;
+    padding-block: 0.625em 1.25em;
+    gap: 1.25em;
+    border-radius: var(--radius-lg);
+  }
+
+  .catalog-description {
+    font-size: 1rem;
+  }
+
+  .catalog-title {
+    font-size: 0.75rem;
+  }
+
+  .catalog-style-one-mobile img,
+  .catalog-style-two img {
+    border-radius: var(--radius-lg);
+  }
+
+  .catalog-style-two img {
+    height: 15.625em;
+  }
+}
+
+@media all and (max-width: 320px) {
+  #catalogs .container {
+    padding-inline: 1.25em;
+  }
+
+  .catalogs {
+    gap: 1em;
+  }
 }

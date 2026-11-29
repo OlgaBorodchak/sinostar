@@ -1,5 +1,3 @@
-/* Videos */
-
 .videos {
   display: flex;
   justify-content: space-between;
@@ -75,4 +73,27 @@
   width: 32px;
   height: 32px;
   cursor: pointer;
+}
+
+@media all and (max-width: 860px) {
+  .deco-line {
+    width: 10em;
+  }
+}
+
+@media all and (max-width: 480px) {
+  .videos {
+    flex-direction: column;
+  }
+
+  .video-poster {
+    width: 100%;
+  }
+
+  .video-player {
+    width: 100%;
+    top: 0;
+    right: 0;
+    left: 0;
+  }
 }

@@ -1395,7 +1395,7 @@ figure {
 }
 
 .catalog-title {
-  font-size: clamp(0.75rem, 0.887vw - 0.048rem, 0.875rem);
+  font-size: clamp(0.438rem, 0.887vw - 0.048rem, 0.75rem);
   font-weight: 500;
   color: hsla(0, 0%, 100%, 0.7);
   line-height: 120%;
@@ -1403,7 +1403,7 @@ figure {
 }
 
 .catalog-description {
-  font-size: clamp(0.8125rem, 1.241vw - 0.117rem, 1rem);
+  font-size: clamp(0.563rem, 1.241vw - 0.117rem, 1rem);
   font-weight: 700;
   line-height: 120%;
   color: hsl(0, 0%, 100%);
@@ -2597,42 +2597,10 @@ footer {
 }
 
 
-/* ---------- Footer & Formular: Lesbarkeit und Touch-Ziele ---------- */
+/* ---------- Footer ---------- */
 /* Telefonnummer nie mitten in der Nummer umbrechen */
 a[href^="tel:"] {
   white-space: nowrap;
-}
-
-@media all and (max-width: 860px) {
-  /* Links im Footer: mindestens 12 px Schrift und ca. 24 px hohe Tippfläche */
-  .ligal-links {
-    flex-wrap: wrap;
-    row-gap: 0.25rem;
-  }
-
-  .ligal-links a,
-  .ligal-links .cookie-settings-link,
-  .footer-copyright,
-  .footer-credit-480w {
-    font-size: 0.75rem;
-  }
-
-  .ligal-links a,
-  .ligal-links .cookie-settings-link {
-    display: inline-block;
-    padding-block: 0.375rem;
-  }
-
-  .page-links-list .list-item,
-  .contact-list a.list-item {
-    display: inline-block;
-    padding-block: 0.25rem;
-  }
-
-  .page-links-list ul li,
-  .contact-list ul li {
-    margin-bottom: 0;
-  }
 }
 
 /* ---------- Bewegung reduzieren ----------

@@ -3,6 +3,18 @@ document.addEventListener("DOMContentLoaded", function () {
   // (Windows: Animationseffekte aus, macOS/iOS: Bewegung reduzieren),
   // sehen die Seite ohne automatische Animationen.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover)").matches;
+
+  function addHoverOrTap(element, timeline) {
+    if (canHover) {
+      element.addEventListener("mouseenter", () => timeline.play());
+      element.addEventListener("mouseleave", () => timeline.reverse());
+    } else {
+      element.addEventListener("click", () =>
+        timeline.progress() > 0 && !timeline.reversed() ? timeline.reverse() : timeline.play()
+      );
+    }
+  }
 
   const menuToggle = document.querySelector(".menu-toggle");
   const navMobile = document.querySelector(".nav-mobile-wrapper");
@@ -214,15 +226,23 @@ if (video.paused) {
   videoPlayBtn.style.display = "none";
 }
 
-video.addEventListener("mouseenter", () => {
+function playEcoVideo() {
   video.play();
   videoPlayBtn.style.display = "none";
-});
+}
 
-video.addEventListener("mouseleave", () => {
+function pauseEcoVideo() {
   video.pause();
   videoPlayBtn.style.display = "block";
-});
+}
+
+if (canHover) {
+  video.addEventListener("mouseenter", playEcoVideo);
+  video.addEventListener("mouseleave", pauseEcoVideo);
+} else {
+  videoPlayBtn.addEventListener("click", playEcoVideo);
+  video.addEventListener("click", () => (video.paused ? playEcoVideo() : pauseEcoVideo()));
+}
 
   //Videos
   
@@ -294,7 +314,7 @@ video.addEventListener("mouseleave", () => {
     );
   });
 
-  gsap.matchMedia().add("(max-width: 1199px)", () => {
+  gsap.matchMedia().add("(min-width: 861px) and (max-width: 1199px)", () => {
     zoomItemFive.to(
       ".item-5-text-container svg",
       {
@@ -365,12 +385,7 @@ video.addEventListener("mouseleave", () => {
   );
   itemAnimation.fromTo(".item-13-title img", { y: 200 }, { y: 4, duration: 1 });
 
-  itemThirteenTitle.addEventListener("mouseenter", () => {
-    itemAnimation.play();
-  });
-  itemThirteenTitle.addEventListener("mouseleave", () => {
-    itemAnimation.reverse();
-  });
+  addHoverOrTap(itemThirteenTitle, itemAnimation);
 
   //Animation Item Fifteen
   const itemFifteen = document.querySelector(".item-15");
@@ -382,12 +397,7 @@ video.addEventListener("mouseleave", () => {
   });
   zoomItemFifteen.fromTo(".item-15-icon", { y: 100 }, { autoAlpha: 1, y: 0 });
 
-  itemFifteen.addEventListener("mouseenter", () => {
-    zoomItemFifteen.play();
-  });
-  itemFifteen.addEventListener("mouseleave", () => {
-    zoomItemFifteen.reverse();
-  });
+  addHoverOrTap(itemFifteen, zoomItemFifteen);
 });
 
 //Switch sources based on screen size

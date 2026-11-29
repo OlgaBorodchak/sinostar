@@ -48,14 +48,14 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" as="style" >
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="vendor/swiper-bundle.min.css">
     <link rel="stylesheet" href="css/main.css">
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script> 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="vendor/swiper-bundle.min.js" defer></script>
+    <script src="vendor/gsap.min.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 	
     <!-- Google Analytics wird erst nach Zustimmung geladen (siehe cookie-consent.js) -->
-    <script src="cookie-consent.js" defer></script>
+    <script src="js/cookie-consent.js" defer></script>
   </head>
   <body>
     <div id="skip">
@@ -151,7 +151,7 @@
           <div class="deco-element-sphere-four" aria-hidden="true"></div>
           <div class="section-title">
             <h2 class="title">Unser Produkt-Portfolio</h2>
-            <h3 class="subtitle">Entdecken Sie die Möglichkeiten unseres Sortimentes</h3>
+            <p class="subtitle">Entdecken Sie die Möglichkeiten unseres Sortimentes</p>
           </div>
           <div class="swiper swiper-carousel">
             <div class="swiper-wrapper">
@@ -194,7 +194,7 @@
           </div>
         </section>
         <section id="icons-section">
-          <h3 class="subtitle">Unsere Werte</h3>
+          <h2 class="subtitle">Unsere Werte</h2>
           <div class="icons">
             <div class="icon-wrapper">
               <span class="icon-title">Recycled</span>
@@ -216,7 +216,7 @@
           </div>
         </section>
         <section id="partners">
-          <h3 class="subtitle">UNSERE Business Partner</h3>
+          <h2 class="subtitle">UNSERE Business Partner</h2>
           <div class="marquee marquee-hover-pause" role="marquee" aria-label="Unsere Partner">
             <div class="marquee-content">
               <img class="partner-logo" src="./assets/partner-logo-one.png" width="140" height="108" alt="Senator Logo" loading="lazy" decoding="async">
@@ -269,7 +269,7 @@
                 </div>
                 <div class="right-side-video">
                   <figure>
-                    <video class="eco-clothing-video" poster="./assets/video-img.webp" muted playsinline width="445" height="250">
+                    <video class="eco-clothing-video" preload="none" poster="./assets/video-img.webp" muted playsinline width="445" height="250">
                       <source src="./assets/iqoniq-video.mp4" type="video/mp4" >
                       <source src="./assets/iqoniq-video.webm" type="video/webm" >
                     </video>
@@ -287,7 +287,7 @@
           <div class="container">
             <div class="section-title">
               <h2 class="title">Produkte Galerie</h2>
-              <h3 class="subtitle">Entdecken Sie die Vielfalt unserer Produkte</h3>
+              <p class="subtitle">Entdecken Sie die Vielfalt unserer Produkte</p>
             </div>
             <div class="grid">
               <div class="box-one">
@@ -306,7 +306,7 @@
                   <img src="./assets/hover-three.webp" width="352" height="504" alt="Geöffneter dunkelblauer Rucksack aus Textil von XD Design mit Gegenständen darin" loading="lazy" decoding="async">
                 </div>
                 <div class="grid-item item-4">
-                  <img src="./assets/headphones_pic.png" width="172" height="207" alt="Schwarze Over Ear Kopfhörer" loading="lazy" decoding="async">
+                  <img src="./assets/headphones_pic.webp" width="172" height="207" alt="Schwarze Over Ear Kopfhörer" loading="lazy" decoding="async">
                   <span>Kollektion 2024</span>
                 </div>
                 <div class="grid-item item-5">
@@ -354,7 +354,8 @@
                   <div class="grid-item item-9">
                     <div class="item-9-img-container">
                       <img src="./assets/audio_pic.webp" width="256" height="254" alt="Schwarzer kabelloser Lautsprecher der Marke Terra" loading="lazy" decoding="async">
-                    </div>                  
+                      <span class="item-9-title">Kollektion 2024</span>
+                    </div>
                   </div>
                   <div class="grid-item item-10">
                     <img class="item-10-img is-visible" src="./assets/ten.webp" width="352" height="254" alt="Diashow, die verschiedene Farben von Eco-Textilien zeigt" loading="lazy" decoding="async">
@@ -392,27 +393,6 @@
                   </div>
                 </div>
               </div>
-              <div class="box-four-mobile">
-                <div class="grid-item item-9">
-                  <div class="item-9-img-container">
-                    <img src="./assets/audio_pic.webp" width="256" height="254" alt="Schwarzer kabelloser Lautsprecher der Marke Terra" loading="lazy" decoding="async">
-                    <span class="item-9-title">Kollektion 2024</span>
-                  </div>
-                </div>
-                <div class="grid-item item-14 hover">
-                  <img class="hover-img" src="./assets/fourteen.webp" width="638" height="254" alt="Junge Menschen in Fleecejacken von Iqoniq Diran aus recyceltem Polyester, neben Schafen" loading="lazy" decoding="async">
-                  <img class="position-top" src="./assets/hover-fourteen.webp" width="638" height="254" alt="Ein junger Mann in Kleidung der Marke Iqoniq" loading="lazy" decoding="async">
-                </div>
-                <div class="grid-item item-10">
-                  <img class="item-10-img-mobile is-visible" src="./assets/ten.webp" width="352" height="254" alt="Diashow, die verschiedene Farben von Eco-Textilien zeigt" loading="lazy" decoding="async">
-                  <img class="item-10-img-mobile" src="./assets/ten-two.webp" width="352" height="254" alt="Diashow, die verschiedene Farben von Eco-Textilien zeigt" loading="lazy" decoding="async">
-                  <img class="item-10-img-mobile" src="./assets/ten-three.webp" width="352" height="254" alt="Diashow, die verschiedene Farben von Eco-Textilien zeigt" loading="lazy" decoding="async">
-                  <img class="item-10-img-mobile" src="./assets/ten-four.webp" width="352" height="254" alt="Diashow, die verschiedene Farben von Eco-Textilien zeigt" loading="lazy" decoding="async">
-                  <div class="item-10-logo-container">
-                    <img class="item-10-logo" src="./assets/eco_logo_item_ten.svg" width="102" height="102" alt="Eco Logo" loading="lazy" decoding="async">
-                  </div>
-                </div>
-              </div>
               <div class="box-five">
                 <div class="grid-item item-15 hover">
                   <img class="zoom-item-15" src="./assets/hover-fifteen.webp" width="544" height="357" alt="Eine junge Frau trinkt während des Laufens Wasser aus einer Flasche, die aus recyceltem Material hergestellt ist" loading="lazy" decoding="async">
@@ -427,7 +407,7 @@
             </div>
             <div class="section-title">
               <h2 class="title">Videos</h2>
-              <h3 class="subtitle">Entdecken Sie die Vielfalt unserer Produkte</h3>
+              <p class="subtitle">Entdecken Sie die Vielfalt unserer Produkte</p>
             </div>
             <div class="videos">
               <div class="video-container">
@@ -481,7 +461,7 @@
           <div class="container">
             <div class="section-title">
               <h2 class="title">Unsere E-Kataloge</h2>
-              <h3 class="subtitle">Sehen Sie sich unsere interaktiven Kataloge und Magazine an</h3>
+              <p class="subtitle">Sehen Sie sich unsere interaktiven Kataloge und Magazine an</p>
             </div>
             <div class="catalogs">
               <a class="catalog-style-one" href="https://viewer.xdcollection.com/main/en-nop/2026/?page=1" target="_blank" rel="noopener noreferrer" aria-label="Katalog HAUPT 2026 ansehen (neues Fenster)" data-admin-link="haupt_2026">
@@ -513,7 +493,7 @@
                 </div>
               </a>
               <a class="catalog-style-two" href="https://viewer.xdcollection.com/flyer/embrace-en/" target="_blank" rel="noopener noreferrer" aria-label="Katalog EMBRACE ansehen (neues Fenster)" data-admin-link="embrace">
-                <img src="./assets/catalog-img-four.png" width="273" height="267" alt="Katalog EMBRACE: Thermo-Trinkbecher" loading="lazy" decoding="async">
+                <img src="./assets/catalog-img-embrace.webp" width="273" height="267" alt="Katalog EMBRACE: Thermo-Trinkbecher" loading="lazy" decoding="async">
                 <div class="catalog-body-style-two">
                   <h4 class="catalog-title">EMBRACE</h4>
                   <p class="catalog-description">Die neuen trendigen Thermo-Trinkbecher</p>
@@ -547,7 +527,7 @@
           <div class="container">
             <div class="section-title">
               <h2 class="title">Kontaktiere uns</h2>
-              <h3 class="subtitle">Bitte füllen Sie das unten stehende Formular aus <br> und wir werden uns bald bei Ihnen melden</h3>
+              <p class="subtitle">Bitte füllen Sie das unten stehende Formular aus <br> und wir werden uns bald bei Ihnen melden</p>
             </div>
             <div class="form col-2">
               <form action="/form-handler.php" method="post">

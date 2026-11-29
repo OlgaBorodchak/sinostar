@@ -109,10 +109,6 @@
   grid-row: 1 / span 3;
 }
 
-.box-four-mobile {
-  display: none;
-}
-
 .item-4 {
   background: linear-gradient(61deg, #b1bcb4 7.43%, #cccbc5 92.73%);
 }
@@ -205,13 +201,11 @@
   height: auto;
 }
 
-.item-10-img,
-.item-10-img-mobile {
+.item-10-img {
   display: none !important;
 }
 
-.item-10-img.is-visible,
-.item-10-img-mobile.is-visible {
+.item-10-img.is-visible {
   display: block !important;
 }
 
@@ -339,8 +333,10 @@
   .item-3,
   .item-6,
   .item-16,
+  .item-11,
+  .item-12,
+  .item-13,
   .box-three,
-  .box-four,
   .video-deco-elem-one,
   .video-deco-elem-two {
     display: none;
@@ -352,8 +348,8 @@
 
   .box-one,
   .box-two,
-  .box-five,
-  .box-four-mobile {
+  .box-four,
+  .box-five {
     display: grid;
     grid-template-columns: 1fr;
     grid-auto-flow: row;
@@ -363,8 +359,27 @@
   .box-one > .grid-item,
   .box-two > .grid-item,
   .box-five > .grid-item,
-  .box-four-mobile > .grid-item {
+  .box-four .grid-item {
     aspect-ratio: 280 / 184;
+  }
+
+  .box-four-left-top,
+  .box-four-left-middle,
+  .box-four-left-bottom,
+  .box-four-right {
+    display: contents;
+  }
+
+  .item-9 {
+    order: 1;
+  }
+
+  .item-14 {
+    order: 2;
+  }
+
+  .item-10 {
+    order: 3;
   }
 
   .item-4 span {

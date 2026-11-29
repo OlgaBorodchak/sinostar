@@ -1,6 +1,6 @@
 footer {
   background-color: var(--color-black);
-  padding-inline: 10em;
+  padding-inline: var(--gutter);
   padding-block: 3.75em 2em;
 }
 
@@ -131,6 +131,10 @@ footer {
   color: var(--color-white);
 }
 
+.footer-credit-480w {
+  display: none;
+}
+
 .footer-credit {
   position: absolute;
   bottom: -34%;
@@ -145,39 +149,10 @@ a[href^="tel:"] {
   white-space: nowrap;
 }
 
-@media (min-width: 1441px) {
-  
-  .footer-credit-480w {
-    display: none;
-  }
-}
-
-@media (max-width: 1440px) {
-  
-  .footer-credit-480w {
-    display: none;
-  }
-}
-
-@media (max-width: 1200px) {
-  footer {
-    padding-inline: 7em;
-  }
-}
-
 @media (max-width: 1024px) {
-  footer {
-    padding-inline: 4em;
-  }
   
   .footer-credit {
     bottom: -33%;
-  }
-}
-
-@media (max-width: 860px) {
-  footer {
-    padding-inline: 2.8em;
   }
 }
 
@@ -198,7 +173,6 @@ a[href^="tel:"] {
 
 @media (max-width: 480px) {
   footer {
-    padding-inline: 2em;
     padding-block: 2em;
   }
 
@@ -239,9 +213,6 @@ a[href^="tel:"] {
 }
 
 @media (max-width: 320px) {
-  footer {
-    padding-inline: 1.25em;
-  }
   
   .footer-sinostar-logo {
     width: 115px;

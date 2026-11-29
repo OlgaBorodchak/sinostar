@@ -122,7 +122,7 @@ form {
   }
 
   #contact .container {
-    padding-right: 2.8em;
+    padding-right: var(--gutter);
   }
 
   #contact .section-title {
@@ -137,9 +137,6 @@ form {
 }
 
 @media (max-width: 480px) {
-  #contact .container {
-    padding-inline: 2em;
-  }
 
   .contact-section-img {
     display: none;
@@ -155,11 +152,5 @@ form {
 
   form {
     margin-right: 0;
-  }
-}
-
-@media (max-width: 320px) {
-  #contact .container {
-    padding-inline: 1.25em;
   }
 }

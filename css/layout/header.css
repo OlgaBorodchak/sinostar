@@ -1,14 +1,13 @@
 header {
   position: fixed;
-  top: 0;
-  left: 0;
-  padding: 2em 10em;
-  display: flex;
+  inset: 0 0 auto;
   z-index: 100;
+  display: flex;
   width: 100%;
-  backdrop-filter: saturate(180%) blur(20px);
+  padding: 2em 10em;
   background-color: var(--color-glass);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
   opacity: 0;
   transition: all 0.5s ease;
 }
@@ -33,13 +32,13 @@ header {
 }
 
 .nav-list {
-  margin-left: 7em;
   display: flex;
+  gap: 4em;
+  margin-left: 11em;
   list-style: none;
 }
 
 .nav-list li {
-  margin-left: 4em;
   display: flex;
 }
 
@@ -71,8 +70,7 @@ header {
 
 .nav-mobile-wrapper {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0 auto auto 0;
   width: 100%;
   height: 100vh;
   overflow: hidden;
@@ -182,11 +180,8 @@ header {
   }
 
   .nav-list {
-    margin-left: 5em;
-  }
-
-  .nav-list li {
-    margin-left: 3em;
+    gap: 3em;
+    margin-left: 8em;
   }
 }
 

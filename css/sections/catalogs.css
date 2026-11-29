@@ -1,5 +1,5 @@
 #catalogs .container {
-  padding-inline: 7.5em;
+  padding-inline: min(7.5em, var(--gutter));
 }
 
 .catalogs {
@@ -131,25 +131,13 @@
 }
 
 @media (max-width: 1200px) {
-  #catalogs .container {
-    padding-inline: 7em;
-  }
 
   .catalog-style-two img {
     height: 70%;
   }
 }
 
-@media (max-width: 1024px) {
-  #catalogs .container {
-    padding-inline: 4em;
-  }
-}
-
 @media (max-width: 860px) {
-  #catalogs .container {
-    padding-inline: 2.8em;
-  }
 
   .catalogs {
     gap: 0.5em;
@@ -208,9 +196,6 @@
 }
 
 @media (max-width: 480px) {
-  #catalogs .container {
-    padding-inline: 2em;
-  }
 
   .catalog-deco-element-one,
   .catalog-deco-element-two {
@@ -298,9 +283,6 @@
 }
 
 @media (max-width: 320px) {
-  #catalogs .container {
-    padding-inline: 1.25em;
-  }
 
   .catalogs {
     gap: 1em;

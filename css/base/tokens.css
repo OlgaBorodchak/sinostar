@@ -28,5 +28,37 @@
   --radius-lg: 1.25em;
   --radius-xl: 1.875em;
 
+  --gutter: 10em;
+
   --shadow-card: 0px 4px 12px 0px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --gutter: 7em;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 4em;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --gutter: 2.8em;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 2em;
+  }
+}
+
+@media (max-width: 320px) {
+  :root {
+    --gutter: 1.25em;
+  }
 }

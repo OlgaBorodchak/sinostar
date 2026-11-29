@@ -1,7 +1,7 @@
 /* Footer */
 
 footer {
-  background-color: hsl(0, 0%, 0%);
+  background-color: var(--color-black);
   padding-inline: 10em;
   padding-block: 3.75em 2em;
 }
@@ -49,7 +49,7 @@ footer {
 
 .ligal-links a,
 .ligal-links .cookie-settings-link {
-  color: hsla(0, 0%, 100%, 1);
+  color: var(--color-white);
   font-size: clamp(0.625rem, 0.376vw + 0.537rem, 0.875rem);
   font-weight: 600;
 }
@@ -60,8 +60,8 @@ footer {
 }
 
 .footer-right-side-title {
-  color: hsla(0, 0%, 100%, 1);
-  font-size: clamp(0.75rem, 0.188vw + 0.706rem, 0.875rem);
+  color: var(--color-white);
+  font-size: var(--text-small);
   font-weight: 700;
 }
 
@@ -97,8 +97,8 @@ footer {
 .list-item {
   margin-bottom: 1.3em;
   list-style: none;
-  color: hsla(0, 0%, 100%, 1);
-  font-size: clamp(0.75rem, 0.188vw + 0.706rem, 0.875rem);
+  color: var(--color-white);
+  font-size: var(--text-small);
   font-weight: 400;
 }
 
@@ -119,18 +119,18 @@ footer {
 }
 
 .footer-copyright {
-  color: hsla(0, 0%, 100%, 1);
+  color: var(--color-white);
   font-size: clamp(0.625rem, 0.188vw + 0.581rem, 0.75rem);
   font-weight: 300;
 }
 
 .footer-credit,
 .footer-credit-480w {
-  font-family: Poppins;
-  font-size: clamp(0.75rem, 0.188vw + 0.706rem, 0.875rem);
+  font-family: var(--font-accent);
+  font-size: var(--text-small);
   font-weight: 400;
   margin-right: 1em;
-  color: hsla(0, 0%, 100%, 1);
+  color: var(--color-white);
 }
 
 .footer-credit {

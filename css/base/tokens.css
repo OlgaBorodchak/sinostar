@@ -1,0 +1,48 @@
+/* Design-Tokens – zentrale Werte für Farben, Schrift, Radien und Schatten.
+   Quelle: Figma "Michael website" (Desktop 1440 px, iPad 834 px, iPhone SE 320 px).
+   Werte = aktuell auf der Website verwendete Werte; der Figma-Wert steht daneben,
+   wenn er abweicht.
+
+   Breakpoints (in Media Queries sind keine Variablen möglich):
+     Telefon  ≤ 480px   (Figma: iPhone SE 320)
+     Tablet   ≤ 860px   (Figma: iPad 834)
+     Laptop   ≤ 1200px
+     Desktop  1440px    (Figma-Artboard) */
+
+:root {
+  /* ---------- Farben ---------- */
+  --color-white: hsl(0, 0%, 100%);
+  --color-black: hsl(0, 0%, 0%);
+
+  --color-text: hsl(105, 6%, 13%);          /* Figma #212420 */
+  --color-text-strong: hsla(0, 0%, 4%, 1);  /* Figma #0a0a0a – Fließtext "Über uns" */
+  --color-text-subtle: #525850;             /* Untertitel der Sektionen; Figma: #778073 (heller) */
+  --color-text-muted: hsl(105, 5%, 33%);    /* Untertitel "Nachhaltige Bekleidung" */
+  --color-placeholder: hsl(105, 4%, 44%);   /* Figma #c7ccc5 – für bessere Lesbarkeit dunkler */
+
+  --color-primary: hsl(126, 14%, 27%);      /* Figma #3b4e3d – Buttons, Katalogkarten */
+
+  --color-sage-light: hsla(136, 8%, 72%, 1); /* Verlauf "Über uns", links */
+  --color-sand-light: hsla(51, 6%, 79%, 1);  /* Verlauf "Über uns", rechts */
+  --color-glass: hsla(0, 0%, 0%, 0.185);     /* Header-Hintergrund mit Blur */
+
+  /* ---------- Schrift ---------- */
+  --font-sans: "Plus Jakarta Sans";
+  --font-accent: Poppins;
+
+  /* Fließende Größen: clamp(min, bevorzugt, max) – Werte in px als Kommentar */
+  --text-small: clamp(0.75rem, 0.188vw + 0.706rem, 0.875rem);  /* 12 → 14 */
+  --text-body: clamp(0.75rem, 0.376vw + 0.662rem, 1rem);       /* 12 → 16 */
+  --text-ui: clamp(0.875rem, 0.188vw + 0.831rem, 1rem);        /* 14 → 16  Navigation, Labels */
+  --text-h2: clamp(1.25rem, 1.502vw + 0.898rem, 2.25rem);      /* 20 → 36  Sektionstitel (Figma 36) */
+  --text-h1: clamp(1.75rem, 6.009vw + 0.342rem, 5.75rem);      /* 28 → 92  "Wir fördern" (Figma 92) */
+
+  /* ---------- Radien ---------- */
+  --radius-sm: 4px;      /* Eingabefelder, Burger-Button */
+  --radius-md: 0.5em;    /* Buttons (Figma 8px) */
+  --radius-lg: 1.25em;   /* Bilder in Karten */
+  --radius-xl: 1.875em;  /* Katalogkarten */
+
+  /* ---------- Schatten ---------- */
+  --shadow-card: 0px 4px 12px 0px rgba(0, 0, 0, 0.25);
+}

@@ -23,8 +23,8 @@
 }
 
 .icon-title {
-  color: hsla(105, 6%, 13%, 1);
-  font-size: clamp(0.875rem, 0.188vw + 0.831rem, 1rem);
+  color: var(--color-text);
+  font-size: var(--text-ui);
   font-weight: 700;
   text-align: center;
   margin-bottom: 1.5em;

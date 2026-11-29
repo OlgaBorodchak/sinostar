@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background-color: hsl(0, 0%, 0%);
+  background-color: var(--color-black);
   overflow: hidden;
 }
 
@@ -37,8 +37,8 @@
   font-size: clamp(3rem, 18.028vw - 1.225rem, 15rem);
   font-family: inherit;
   font-weight: 800;
-  color: white;
-  background: hsla(0, 0%, 0%);
+  color: var(--color-white);
+  background: var(--color-black);
   mix-blend-mode: multiply;
 }
 
@@ -46,8 +46,8 @@
   background: url(./assets/deco_element_sphere_one.webp) no-repeat left center,
     linear-gradient(
       50deg,
-      hsla(136, 8%, 72%, 1) 5.33%,
-      hsla(51, 6%, 79%, 1) 94.04%
+      var(--color-sage-light) 5.33%,
+      var(--color-sand-light) 94.04%
     );
 }
 
@@ -66,9 +66,9 @@
 }
 
 h1 {
-  color: hsla(0, 0%, 100%, 1);
+  color: var(--color-white);
   font-weight: 800;
-  font-size: clamp(1.75rem, 6.009vw + 0.342rem, 5.75rem);
+  font-size: var(--text-h1);
   text-transform: uppercase;
 }
 
@@ -79,7 +79,7 @@ h1 span {
   color: transparent;
   background-position: top right;
   font-weight: 800;
-  font-size: clamp(1.75rem, 6.009vw + 0.342rem, 5.75rem);
+  font-size: var(--text-h1);
 }
 
 .deco-element-container {
@@ -100,10 +100,10 @@ h1 span {
 }
 
 .par p {
-  color: hsla(0, 0%, 4%, 1);
+  color: var(--color-text-strong);
   text-transform: uppercase;
   font-weight: 600;
-  font-size: clamp(0.75rem, 0.376vw + 0.662rem, 1rem);
+  font-size: var(--text-body);
   line-height: 140%;
   text-wrap: pretty;
 }

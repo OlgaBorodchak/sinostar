@@ -1412,6 +1412,8 @@ a.catalog-style-one-mobile {
   flex-direction: column;
   gap: 0.5em;
   padding-inline: 1.2em;
+  /* volle Kartenbreite: sonst wird kurzer Text (FIND MY) zentriert statt links ausgerichtet */
+  align-self: stretch;
 }
 
 .catalog-title {
